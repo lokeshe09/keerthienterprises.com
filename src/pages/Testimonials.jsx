@@ -1,6 +1,19 @@
-import { Quote, Star, UserCircle2 } from "lucide-react";
+import { Link } from "react-router-dom";
+import { Star, ArrowRight } from "lucide-react";
 import useSEO from "../hooks/useSEO";
-import logo from "../assets/logo.png";
+import PageHeader from "../components/PageHeader";
+import stillFamily from "../assets/still-family.webp";
+import heroPoster from "../assets/hero-poster.jpg";
+
+function Stars({ size = 14 }) {
+  return (
+    <div className="flex gap-1" role="img" aria-label="5 out of 5 stars">
+      {[1, 2, 3, 4, 5].map((s) => (
+        <Star key={s} size={size} className="fill-gold text-gold" />
+      ))}
+    </div>
+  );
+}
 
 export default function Testimonials() {
   useSEO({
@@ -15,81 +28,76 @@ export default function Testimonials() {
     { name: "JOSHUA", role: "ENTREPRENEUR", text: "Professional and reliable. Handled my car insurance claim quickly and efficiently.", service: "CAR INSURANCE" },
     { name: "SUNITHA REDDY", role: "TEACHER", text: "Made senior citizen health insurance simple. Remarkable patience in explaining terms.", service: "SENIOR HEALTH" }
   ];
+  const [featured, ...rest] = testimonials;
+
+  const stats = [
+    { value: "4.9", label: "Rating" },
+    { value: "1K+", label: "Client" },
+    { value: "98%", label: "Trust" },
+  ];
 
   return (
-    <div id="testimonials" className="flex flex-col min-h-full bg-slate-50">
-      <div className="bg-red-600 p-8 text-center text-white shrink-0">
-        <div className="w-16 h-16 bg-white p-1 rounded-xl shadow-lg mx-auto mb-4">
-          <img src={logo} alt="Keerthi Enterprises" className="w-full h-full object-contain" />
-        </div>
-        <h1 className="text-xl font-black uppercase tracking-[0.2em] mb-2">Wall of Love</h1>
-        <p className="text-white/70 text-xs font-medium italic">100% Trust | 10000+ Verified Users</p>
-      </div>
-
-      <div className="px-4 py-8 space-y-6">
-        {/* STATS CARD */}
-        <section className="bg-slate-900 p-8 rounded-[2.5rem] flex justify-around text-white">
-          <div className="text-center">
-            <span className="text-2xl font-black text-red-500 block">4.9</span>
-            <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Rating</span>
-          </div>
-          <div className="w-px bg-white/10"></div>
-          <div className="text-center">
-            <span className="text-2xl font-black text-red-500 block">1K+</span>
-            <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Client</span>
-          </div>
-          <div className="w-px bg-white/10"></div>
-          <div className="text-center">
-            <span className="text-2xl font-black text-red-500 block">98%</span>
-            <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest">Trust</span>
-          </div>
-        </section>
-
-        {/* REVIEWS GRID */}
-        <section className="space-y-4">
-          {testimonials.map((t, i) => (
-            <div key={i} className="bg-white p-8 rounded-[2.5rem] shadow-soft border border-slate-50 relative overflow-hidden">
-              <div className="absolute top-0 right-0 p-8 opacity-[0.03] text-slate-900 pointer-events-none">
-                <Quote size={80} />
-              </div>
-              
-              <div className="flex gap-1 mb-4">
-                {[1, 2, 3, 4, 5].map((s) => (
-                  <Star key={s} size={10} className="fill-red-500 text-red-500" />
-                ))}
-              </div>
-
-              <p className="text-sm text-slate-600 font-medium leading-relaxed mb-6 italic">
-                "{t.text}"
-              </p>
-
-              <div className="flex items-center gap-4 pt-6 border-t border-slate-50">
-                <div className="w-10 h-10 bg-slate-100 rounded-full flex items-center justify-center text-slate-400">
-                  <UserCircle2 size={24} />
-                </div>
-                <div>
-                  <h4 className="text-[10px] font-black text-slate-800 uppercase tracking-widest">{t.name}</h4>
-                  <p className="text-[9px] font-bold text-slate-400 uppercase tracking-tighter">{t.role} • {t.service}</p>
-                </div>
-              </div>
+    <div className="flex flex-col">
+      <PageHeader title="Wall of Love" image={stillFamily} position="center 40%">
+        <p className="text-[15px] text-white/85">100% Trust | 10000+ Verified Users</p>
+        <dl className="mt-5 pt-5 border-t border-white/15 grid grid-cols-3 gap-4 tabular">
+          {stats.map((s) => (
+            <div key={s.label} className="flex flex-col-reverse">
+              <dt className="text-xs text-white/60 mt-1">{s.label}</dt>
+              <dd className="font-display text-4xl text-gold-light leading-none">{s.value}</dd>
             </div>
           ))}
-        </section>
+        </dl>
+      </PageHeader>
 
-        {/* CTA */}
-        <section className="bg-white p-8 rounded-[2.5rem] shadow-soft text-center border border-slate-100">
-          <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.15em] mb-4">Ready to Join?</h3>
-          <p className="text-[11px] text-slate-500 font-medium mb-8">Join the elite club of protected families across India.</p>
-          <button 
-            onClick={() => document.getElementById('contact')?.scrollIntoView({ behavior: 'smooth' })}
-            className="inline-block w-full bg-red-600 text-white p-5 rounded-2xl text-[10px] font-black uppercase tracking-[0.2em] shadow-lg shadow-red-500/20 active:scale-95 transition-transform"
-          >
-            Start Your Journey
-          </button>
-        </section>
-      </div>
+      {/* FEATURED REVIEW */}
+      <section className="bg-paper">
+        <figure className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-10 lg:grid-cols-12">
+          <div className="lg:col-span-10 lg:col-start-2 border-l-2 border-gold pl-6 md:pl-12">
+            <Stars size={16} />
+            <blockquote className="font-display text-4xl md:text-6xl leading-[1.1] mt-8 max-w-5xl">
+              "{featured.text}"
+            </blockquote>
+            <figcaption className="mt-10 flex flex-wrap items-baseline gap-x-4 gap-y-1">
+              <span className="text-[15px] font-semibold tracking-[0.12em]">{featured.name}</span>
+              <span className="text-sm text-slate2">{featured.role} • {featured.service}</span>
+            </figcaption>
+          </div>
+        </figure>
+      </section>
 
-      <div className="pb-12 h-4 w-full"></div>
+      {/* OTHER REVIEWS — columns with rules */}
+      <section className="bg-white border-y border-line">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 grid md:grid-cols-3 divide-y md:divide-y-0 md:divide-x divide-line">
+          {rest.map((t) => (
+            <figure key={t.name} className="py-14 md:py-20 md:px-10 first:md:pl-0 last:md:pr-0 flex flex-col">
+              <Stars />
+              <blockquote className="font-display text-2xl md:text-[28px] leading-snug mt-6 flex-grow">
+                "{t.text}"
+              </blockquote>
+              <figcaption className="mt-10 pt-6 border-t border-line">
+                <span className="block text-sm font-semibold tracking-[0.12em]">{t.name}</span>
+                <span className="block text-sm text-slate2 mt-1">{t.role} • {t.service}</span>
+              </figcaption>
+            </figure>
+          ))}
+        </div>
+      </section>
+
+      {/* CTA over photo */}
+      <section className="relative overflow-hidden bg-ink text-white">
+        <img src={heroPoster} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-ink/50" />
+        <div className="relative max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32 flex justify-end">
+          <div className="glass-dark rounded-md p-8 md:p-12 max-w-xl">
+            <h3 className="font-display text-5xl md:text-6xl">Ready to Join?</h3>
+            <p className="mt-4 text-lg text-white/80">Join the elite club of protected families across India.</p>
+            <Link to="/contact" className="btn btn-gold mt-8">
+              Start Your Journey <ArrowRight size={16} />
+            </Link>
+          </div>
+        </div>
+      </section>
     </div>
   );
 }

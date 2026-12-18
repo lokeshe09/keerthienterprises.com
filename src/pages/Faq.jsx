@@ -1,15 +1,17 @@
 import { useState } from "react";
-import { HelpCircle, ChevronDown } from "lucide-react";
+import { Plus, Phone } from "lucide-react";
 import useSEO from "../hooks/useSEO";
+import PageHeader from "../components/PageHeader";
+import stillDoctor from "../assets/still-doctor.webp";
 
 export default function Faq() {
   useSEO({
     title: "FAQ | Frequently Asked Questions | Keerthi Enterprises",
     description: "Read frequently asked questions about Life, Health, Motor, and Non-Motor Insurance, customized quotes, claims guidance, and renewal processes with Keerthi Enterprises.",
-    canonical: "/#faq",
+    canonical: "/faq",
   });
 
-  const [activeFaq, setActiveFaq] = useState(null);
+  const [activeFaq, setActiveFaq] = useState(0);
 
   const faqs = [
     {
@@ -51,45 +53,68 @@ export default function Faq() {
   ];
 
   return (
-    <div id="faq" className="flex flex-col min-h-full bg-slate-50">
-      <div className="bg-sky-700 p-8 text-center text-white shrink-0">
-        <h1 className="text-xl font-black uppercase tracking-[0.2em] mb-2 font-sans">FAQ's</h1>
-        <p className="text-white/70 text-xs font-medium italic">Frequently Asked Questions & Support</p>
-      </div>
+    <div className="flex flex-col">
+      <PageHeader
+        title="FAQ's"
+        subtitle="Frequently Asked Questions & Support"
+        image={stillDoctor}
+        position="60% 35%"
+      />
 
-      <section className="px-4 py-8 mb-6 space-y-3">
-        {faqs.map((faq, idx) => {
-          const isOpen = activeFaq === idx;
-          return (
-            <div 
-              key={idx} 
-              className={`bg-white rounded-2xl border transition-all duration-300 overflow-hidden ${
-                isOpen ? "border-sky-300 shadow-sm" : "border-slate-100 shadow-soft"
-              }`}
-            >
-              <button
-                onClick={() => setActiveFaq(isOpen ? null : idx)}
-                className="w-full flex items-center justify-between p-4 text-left font-bold text-xs text-slate-800 hover:text-sky-700 transition-colors"
-                id={`faq-btn-${idx}`}
-              >
-                <span className="pr-4 leading-normal font-sans">{faq.q}</span>
-                <ChevronDown 
-                  size={16} 
-                  className={`text-slate-400 shrink-0 transition-transform duration-300 ${isOpen ? "rotate-180 text-sky-600" : ""}`} 
-                />
-              </button>
-              <div 
-                className={`transition-all duration-300 ease-in-out ${
-                  isOpen ? "max-h-[180px] border-t border-slate-50 opacity-100 p-4" : "max-h-0 opacity-0 pointer-events-none"
-                }`}
-              >
-                <p className="text-[11px] text-slate-500 font-medium leading-relaxed font-sans">
-                  {faq.a}
-                </p>
-              </div>
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12">
+          {/* Side rail */}
+          <aside className="lg:col-span-4">
+            <div className="lg:sticky lg:top-28 border-t border-ink/15 pt-8">
+              <p className="text-[13px] text-slate2">Official Support</p>
+              <p className="mt-2 text-lg font-semibold">MON - SAT | 10:00 AM - 06:30 PM</p>
+              <a href="tel:+916309832224" className="btn btn-ink mt-8 tabular">
+                <Phone size={16} /> +91 63098 32224
+              </a>
             </div>
-          );
-        })}
+          </aside>
+
+          {/* Questions */}
+          <div className="lg:col-span-8 border-t border-ink/15">
+            {faqs.map((faq, idx) => {
+              const isOpen = activeFaq === idx;
+              return (
+                <div key={idx} className="border-b border-ink/15">
+                  <h2>
+                    <button
+                      onClick={() => setActiveFaq(isOpen ? null : idx)}
+                      className="w-full flex items-start justify-between gap-8 py-7 text-left group"
+                      id={`faq-btn-${idx}`}
+                      aria-expanded={isOpen}
+                      aria-controls={`faq-panel-${idx}`}
+                    >
+                      <span className={`font-display text-2xl md:text-[30px] leading-snug transition-colors ${isOpen ? "text-ink" : "text-ink/80 group-hover:text-ink"}`}>
+                        {faq.q}
+                      </span>
+                      <span className={`mt-1 w-9 h-9 rounded-full flex items-center justify-center shrink-0 border transition-all duration-300 ${
+                        isOpen ? "rotate-45 bg-ink border-ink text-white" : "border-ink/25 text-ink group-hover:border-ink"
+                      }`}>
+                        <Plus size={17} />
+                      </span>
+                    </button>
+                  </h2>
+                  <div
+                    id={`faq-panel-${idx}`}
+                    role="region"
+                    aria-labelledby={`faq-btn-${idx}`}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${isOpen ? "grid-rows-[1fr]" : "grid-rows-[0fr]"}`}
+                  >
+                    <div className="overflow-hidden">
+                      <p className="pb-8 pr-16 text-base md:text-[17px] text-slate2 leading-relaxed max-w-2xl">
+                        {faq.a}
+                      </p>
+                    </div>
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+        </div>
       </section>
     </div>
   );

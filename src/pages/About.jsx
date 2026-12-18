@@ -1,7 +1,9 @@
-import { Shield, Sparkles, Handshake, Info, Award } from "lucide-react";
+import { Shield, Sparkles, Handshake, Award, Phone } from "lucide-react";
 import useSEO from "../hooks/useSEO";
-import trustedPartners from "../assets/trusted_partners.png";
-import logo from "../assets/logo.png";
+import PageHeader from "../components/PageHeader";
+import trustedPartners from "../assets/trusted_partners.webp";
+import logo from "../assets/logo-mark.webp";
+import stillFamily from "../assets/still-family.webp";
 
 export default function About() {
   useSEO({
@@ -18,102 +20,101 @@ export default function About() {
   ];
 
   return (
-    <div id="about" className="flex flex-col min-h-full bg-slate-50">
-      <div className="bg-red-600 p-8 text-center text-white shrink-0">
-        <div className="w-16 h-16 bg-white p-1 rounded-xl shadow-lg mx-auto mb-4">
-          <img src={logo} alt="Keerthi Enterprises" className="w-full h-full object-contain" />
+    <div className="flex flex-col">
+      <PageHeader
+        title="Our Story"
+        subtitle="India's 100% Trusted Partner with Decades of Experience"
+        image={stillFamily}
+        position="center 35%"
+      />
+
+      {/* STATEMENT */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-12 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-4 flex justify-center lg:justify-start">
+            <img src={logo} alt="Keerthi Enterprises" className="w-48 h-48 md:w-72 md:h-72 object-contain" />
+          </div>
+          <div className="lg:col-span-8">
+            <h2 className="font-display text-5xl md:text-7xl leading-[0.95]">Commitment to Excellence</h2>
+            <p className="mt-8 text-xl md:text-2xl text-slate2 leading-relaxed max-w-3xl">
+              With decades of experience, Keerthi Enterprises has been India's trusted insurance broking partner, helping thousands of families and businesses across the nation protect what matters most. We believe in transparency and personalized care.
+            </p>
+          </div>
         </div>
-        <h1 className="text-xl font-black uppercase tracking-[0.2em] mb-2">Our Story</h1>
-        <p className="text-white/70 text-xs font-medium italic">India's 100% Trusted Partner with Decades of Experience</p>
-      </div>
+      </section>
 
-      <div className="px-4 py-8 space-y-6">
-        {/* MISSION CARD */}
-        <section className="bg-white p-8 rounded-[2.5rem] shadow-soft border border-slate-100">
-          <div className="w-12 h-12 bg-red-50 rounded-2xl flex items-center justify-center text-red-600 mb-6">
-            <Info size={24} />
+      {/* FEATURES — ruled grid, no cards */}
+      <section className="bg-white border-y border-line">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
+            {features.map((f) => {
+              const Icon = f.icon;
+              return (
+                <div key={f.title} className="bg-white py-12 md:py-16 px-2 sm:px-8">
+                  <Icon size={22} strokeWidth={1.5} className="text-gold-deep" />
+                  <h3 className="font-display text-2xl md:text-[28px] mt-8 leading-tight">{f.title}</h3>
+                  <p className="text-[15px] text-slate2 leading-relaxed mt-4 max-w-[260px]">{f.desc}</p>
+                </div>
+              );
+            })}
           </div>
-          <h2 className="text-xl font-black text-slate-800 uppercase tracking-tight mb-4 italic">Commitment to Excellence</h2>
-          <p className="text-sm text-slate-500 font-medium leading-loose">
-            With decades of experience, Keerthi Enterprises has been India's trusted insurance broking partner, helping thousands of families and businesses across the nation protect what matters most. We believe in transparency and personalized care.
-          </p>
-        </section>
+        </div>
+      </section>
 
-        {/* FEATURES GRID */}
-        <section className="grid grid-cols-1 gap-4">
-          {features.map((f, i) => {
-            const Icon = f.icon;
-            return (
-              <div key={i} className="bg-white p-6 rounded-3xl shadow-soft flex items-center gap-5 border border-slate-50">
-                <div className="w-12 h-12 bg-slate-900 rounded-2xl flex items-center justify-center text-white shrink-0">
-                  <Icon size={20} />
-                </div>
-                <div>
-                  <h3 className="text-xs font-black text-slate-800 uppercase tracking-wider mb-1">{f.title}</h3>
-                  <p className="text-[11px] text-slate-400 font-medium leading-normal">{f.desc}</p>
-                </div>
+      {/* RECOGNITION + CREDENTIALS */}
+      <section className="bg-ink text-white">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-16 lg:grid-cols-12">
+          <div className="lg:col-span-7">
+            <h3 className="text-xs text-white/50 tracking-[0.2em] uppercase">Recognition & Trust</h3>
+            <dl className="mt-10 border-t border-white/15">
+              <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8 border-b border-white/15">
+                <dt className="order-2 text-base md:text-lg text-white/70">Happy Clients</dt>
+                <dd className="order-1 font-display text-5xl sm:text-6xl xl:text-7xl text-gold-light leading-none">10,000+</dd>
               </div>
-            );
-          })}
-        </section>
-
-        {/* COMPLIANCE CARD */}
-        <section className="bg-slate-900 p-8 rounded-[2.5rem] text-white">
-          <h2 className="text-sm font-black uppercase tracking-widest mb-6 flex items-center gap-2">
-            <Shield className="text-red-500" size={16} /> Verified Credentials
-          </h2>
-          
-          <div className="space-y-4">
-            <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
-              <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-1">GSTIN Registered</span>
-              <p className="text-sm font-black tracking-wide text-red-400">36AMZPL3954H1ZC</p>
-            </div>
-            <div className="p-4 bg-white/5 rounded-2xl border border-white/10">
-              <span className="text-[10px] font-bold text-white/40 uppercase tracking-widest block mb-1">MSME Certified</span>
-              <p className="text-sm font-black tracking-wide text-red-400">UDYAM-TS-02-0029886</p>
-            </div>
+              <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8 border-b border-white/15">
+                <dt className="order-2 text-base md:text-lg text-white/70">Experience Experts</dt>
+                <dd className="order-1 font-display text-5xl sm:text-6xl xl:text-7xl text-gold-light leading-none">10+ Years</dd>
+              </div>
+            </dl>
           </div>
-        </section>
 
-        {/* TRACK RECORD */}
-        <section className="bg-white p-8 rounded-[2.5rem] shadow-soft text-center">
-            <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-8">Recognition & Trust</h3>
-            <div className="flex flex-col items-center gap-6">
-                <div className="flex flex-col items-center">
-                    <span className="text-4xl font-black text-slate-900 tracking-tighter">10,000+</span>
-                    <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest mt-1">Happy Clients</span>
-                </div>
-                <div className="w-full h-px bg-slate-100"></div>
-                <div className="flex flex-col items-center">
-                    <span className="text-3xl font-black text-slate-900 tracking-tighter">10+ Years</span>
-                    <span className="text-[10px] font-bold text-red-600 uppercase tracking-widest mt-1">Experience Experts</span>
-                </div>
-            </div>
-        </section>
+          <div className="lg:col-span-5 lg:pl-12 lg:border-l border-white/15">
+            <h2 className="text-xs text-white/50 tracking-[0.2em] uppercase">Verified Credentials</h2>
+            <dl className="mt-10 border-t border-white/15">
+              <div className="py-8 border-b border-white/15">
+                <dt className="text-sm text-white/60">GSTIN Registered</dt>
+                <dd className="mt-3 font-sans text-xl md:text-2xl font-semibold tracking-[0.08em] tabular-nums break-all">36AMZPL3954H1ZC</dd>
+              </div>
+              <div className="py-8 border-b border-white/15">
+                <dt className="text-sm text-white/60">MSME Certified</dt>
+                <dd className="mt-3 font-sans text-xl md:text-2xl font-semibold tracking-[0.08em] tabular-nums break-all">UDYAM-TS-02-0029886</dd>
+              </div>
+            </dl>
+          </div>
+        </div>
+      </section>
 
-        {/* TRUSTED PARTNERS IMAGE */}
-        <section className="bg-white p-8 rounded-[2.5rem] shadow-soft text-center border border-slate-100">
-          <h3 className="text-xs font-black text-slate-400 uppercase tracking-[0.2em] mb-6">Our Insurance Partners</h3>
-          <div className="relative rounded-3xl overflow-hidden border border-slate-50 shadow-inner">
-            <img 
-              src={trustedPartners} 
-              alt="Keerthi Enterprises Insurance Partners - LIC, Star Health, TATA AIG, ICICI Lombard" 
-              className="w-full h-auto object-contain"
+      {/* PARTNERS */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12 items-center">
+          <div className="lg:col-span-6">
+            <h3 className="font-display text-5xl md:text-7xl leading-[0.95]">Our Insurance Partners</h3>
+            <p className="mt-8 text-xl text-slate2 leading-relaxed max-w-md">
+              Working with 20+ Leading Insurance Companies in India
+            </p>
+            <a href="tel:+916309832224" className="btn btn-ink mt-10">
+              <Phone size={17} /> Speak with an Expert
+            </a>
+          </div>
+          <figure className="lg:col-span-6 max-w-[460px] w-full mx-auto lg:mr-0">
+            <img
+              src={trustedPartners}
+              alt="Keerthi Enterprises Insurance Partners - LIC, Star Health, TATA AIG, ICICI Lombard"
+              className="w-full h-auto border border-line rounded-md bg-white"
+              loading="lazy"
             />
-          </div>
-          <p className="mt-4 text-[10px] text-slate-400 font-bold uppercase tracking-widest leading-relaxed">
-            Working with 20+ Leading Insurance Companies in India
-          </p>
-        </section>
-      </div>
-
-      <section className="px-4 pb-12">
-        <a 
-          href="tel:+916309832224"
-          className="flex items-center justify-center gap-3 w-full bg-[#25D366] text-white p-5 rounded-3xl font-black uppercase tracking-widest text-xs transition-transform active:scale-95 shadow-xl shadow-green-500/20"
-        >
-          Speak with an Expert
-        </a>
+          </figure>
+        </div>
       </section>
     </div>
   );

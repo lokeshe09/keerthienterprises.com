@@ -1,6 +1,8 @@
-import { BrowserRouter as Router } from "react-router-dom";
-import BottomNav from "./components/BottomNav";
+import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
+import Header from "./components/Header";
+import Footer from "./components/Footer";
 import WhatsAppWidget from "./components/WhatsAppWidget";
+import ScrollManager from "./components/ScrollManager";
 import Home from "./pages/Home";
 import Services from "./pages/Services";
 import About from "./pages/About";
@@ -12,20 +14,23 @@ import Faq from "./pages/Faq";
 export default function App() {
   return (
     <Router>
-      <div className="min-h-screen py-0 sm:py-8 flex flex-col items-center">
-        <div className="app-viewport overflow-hidden no-scrollbar">
-          <main className="flex-grow pb-24 overflow-y-auto no-scrollbar scroll-smooth">
-            <Home />
-            <Services />
-            <About />
-            <Locations />
-            <Testimonials />
-            <Contact />
-            <Faq />
-          </main>
-          <BottomNav />
-          <WhatsAppWidget />
-        </div>
+      <ScrollManager />
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        <main id="main-content" tabIndex={-1} className="flex-grow">
+          <Routes>
+            <Route path="/" element={<Home />} />
+            <Route path="/services" element={<Services />} />
+            <Route path="/about" element={<About />} />
+            <Route path="/locations" element={<Locations />} />
+            <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/contact" element={<Contact />} />
+            <Route path="/faq" element={<Faq />} />
+            <Route path="*" element={<Navigate to="/" replace />} />
+          </Routes>
+        </main>
+        <Footer />
+        <WhatsAppWidget />
       </div>
     </Router>
   );
