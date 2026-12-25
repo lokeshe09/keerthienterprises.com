@@ -4,7 +4,6 @@ import { Phone, Mail, MapPin, MessageCircle, ChevronDown, ArrowUpRight, Check, A
 import useSEO from "../hooks/useSEO";
 import PageHeader from "../components/PageHeader";
 import Reveal from "../components/Reveal";
-import OpenBadge from "../components/OpenBadge";
 import { PHONE, TEL, EMAIL, HOURS, OFFICES, waLink } from "../data/site";
 
 const insuranceTypes = [
@@ -57,9 +56,7 @@ I'd like a quote. My details:
         eyebrow="Contact"
         title="Talk to an advisor."
         intro="Tell us what you'd like to protect. We'll come back with options from leading insurers, free of charge."
-      >
-        <OpenBadge />
-      </PageHeader>
+      />
 
       <section className="bg-paper">
         <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-6 lg:grid-cols-12 items-start">

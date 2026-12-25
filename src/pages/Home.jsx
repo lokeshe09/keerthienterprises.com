@@ -9,7 +9,6 @@ import SplitHeading from "../components/SplitHeading";
 import CountUp from "../components/CountUp";
 import Marquee from "../components/Marquee";
 import QuoteStarter from "../components/QuoteStarter";
-import OpenBadge from "../components/OpenBadge";
 import ServicesScrolly from "../components/ServicesScrolly";
 import CoverEstimator from "../components/CoverEstimator";
 import CtaBand from "../components/CtaBand";
@@ -74,13 +73,12 @@ export default function Home() {
 
         <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 md:px-8 pt-32 pb-14 md:pb-20 grid gap-12 lg:grid-cols-12 lg:items-end">
           <div className="lg:col-span-7">
-            <OpenBadge className="rise" />
             <SplitHeading
               as="h1"
               onMount
               delay={0.15}
               lines={["Protect what", "matters most."]}
-              className="display text-[clamp(3.1rem,8.2vw,8.25rem)] mt-6"
+              className="display text-[clamp(3.1rem,8.2vw,8.25rem)]"
             />
             <p className="rise mt-8 text-lg md:text-xl text-white/80 leading-relaxed max-w-xl" style={{ "--d": "0.45s" }}>
               Life, health, motor and business insurance from India's leading insurers. Compared for you, set up for you, and supported at every claim.

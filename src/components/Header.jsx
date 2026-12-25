@@ -3,7 +3,6 @@ import { Link, NavLink, useLocation } from "react-router-dom";
 import { Phone, ArrowRight, ChevronDown } from "lucide-react";
 import logo from "../assets/logo-mark.webp";
 import { navItems } from "./navItems";
-import OpenBadge from "./OpenBadge";
 import { PHONE, TEL, SERVICES } from "../data/site";
 import { pauseScroll, resumeScroll } from "../lib/smoothScroll";
 
@@ -185,7 +184,6 @@ export default function Header() {
             </ul>
           </nav>
           <div className="px-6 pb-10 pt-6 border-t border-white/10 space-y-4">
-            <OpenBadge />
             <a href={TEL} className="flex items-center gap-3 text-lg font-medium tabular">
               <Phone size={18} className="text-gold" /> {PHONE}
             </a>
