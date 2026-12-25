@@ -1,9 +1,8 @@
 /* =========================================================
    Keerthi Enterprises — design system
-   Paper + ink-navy, gold taken from the KE crest.
-   Glass is used only where it sits over real photography.
-   Display: Marcellus (Roman capitals, echoes the crest)
-   Text:    Schibsted Grotesk
+   Premium-tech direction: ink navy + white, gold from the KE crest,
+   one confident sans (Geist), real footage, purposeful motion.
+   Glass is used only over video/photography and floating chrome.
    ========================================================= */
 
 @tailwind base;
@@ -19,21 +18,20 @@
     --paper: #f4f5f8;
     --line: #dde2ea;
     --slate: #4b5568;
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   html {
     height: 100%;
-    /* No global smooth scrolling: page changes must jump to the top instantly.
-       In-page jumps ask for smooth scrolling explicitly. */
   }
 
   body {
     margin: 0;
-    font-family: "Schibsted Grotesk", system-ui, -apple-system, BlinkMacSystemFont,
-      "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    font-family: "Geist", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
-    background-color: var(--paper);
+    text-rendering: optimizeLegibility;
+    background-color: #fff;
     color: var(--ink);
     min-height: 100vh;
   }
@@ -47,7 +45,7 @@
     background: rgba(196, 154, 69, 0.3);
   }
 
-  main [id] {
+  [id] {
     scroll-margin-top: 6rem;
   }
 
@@ -64,15 +62,19 @@
   }
 }
 
-/* Components sit before utilities, so responsive utilities
-   (hidden, lg:hidden, !p-0 ...) always win over them. */
 @layer components {
-  /* Numbers in tables/figures line up */
+  /* Display type: big, tight, confident */
+  .display {
+    font-family: "Geist", system-ui, sans-serif;
+    font-weight: 600;
+    letter-spacing: -0.045em;
+    line-height: 0.95;
+  }
   .tabular {
     font-variant-numeric: tabular-nums;
   }
 
-  /* ---------- Glass: only over photography/video ---------- */
+  /* ---------- Glass: over footage and floating chrome only ---------- */
   .glass-dark {
     background: rgba(10, 20, 40, 0.42);
     -webkit-backdrop-filter: blur(18px) saturate(140%);
@@ -80,7 +82,6 @@
     border: 1px solid rgba(255, 255, 255, 0.16);
     box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1);
   }
-  /* Opaque-enough navy glass for things that float over both light and dark sections */
   .glass-ink {
     background: rgba(10, 20, 40, 0.88);
     -webkit-backdrop-filter: blur(20px) saturate(150%);
@@ -88,20 +89,35 @@
     border: 1px solid rgba(255, 255, 255, 0.1);
     box-shadow: 0 24px 50px -20px rgba(10, 20, 40, 0.6);
   }
+  .glass-light {
+    background: rgba(255, 255, 255, 0.72);
+    -webkit-backdrop-filter: blur(20px) saturate(180%);
+    backdrop-filter: blur(20px) saturate(180%);
+    border: 1px solid rgba(255, 255, 255, 0.8);
+  }
 
-  /* ---------- Buttons: squared, bank-like ---------- */
+  /* ---------- Buttons: pill, tech-brand ---------- */
   .btn {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 0.6rem;
-    border-radius: 3px;
-    font-weight: 600;
-    font-size: 0.9rem;
-    letter-spacing: 0.01em;
-    padding: 0.95rem 1.4rem;
-    transition: background-color 0.2s, color 0.2s, border-color 0.2s;
+    gap: 0.55rem;
+    border-radius: 9999px;
+    font-weight: 500;
+    font-size: 0.95rem;
+    letter-spacing: -0.01em;
+    padding: 0.9rem 1.5rem;
+    transition: background-color 0.25s, color 0.25s, border-color 0.25s, transform 0.25s var(--ease-out);
     white-space: nowrap;
+  }
+  .btn:active {
+    transform: scale(0.97);
+  }
+  .btn svg {
+    transition: transform 0.3s var(--ease-out);
+  }
+  .btn:hover svg.arrow {
+    transform: translateX(3px);
   }
   .btn-gold {
     background: var(--gold);
@@ -115,28 +131,43 @@
     color: #fff;
   }
   .btn-ink:hover {
-    background: var(--navy);
+    background: #1a2c52;
+  }
+  .btn-white {
+    background: #fff;
+    color: var(--ink);
+  }
+  .btn-white:hover {
+    background: var(--gold-light);
   }
   .btn-line-light {
     color: #fff;
-    border: 1px solid rgba(255, 255, 255, 0.4);
+    border: 1px solid rgba(255, 255, 255, 0.35);
+    -webkit-backdrop-filter: blur(10px);
+    backdrop-filter: blur(10px);
+    background: rgba(255, 255, 255, 0.06);
   }
   .btn-line-light:hover {
-    border-color: var(--gold-light);
-    color: var(--gold-light);
+    border-color: rgba(255, 255, 255, 0.8);
+    background: rgba(255, 255, 255, 0.12);
+  }
+  .btn-line-dark {
+    color: var(--ink);
+    border: 1px solid rgba(10, 20, 40, 0.2);
+  }
+  .btn-line-dark:hover {
+    border-color: var(--ink);
   }
 
-  /* Underlined text link with an arrow that moves on hover */
+  /* Text link with an arrow that moves on hover */
   .link-arrow {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
-    font-weight: 600;
-    border-bottom: 1px solid currentColor;
-    padding-bottom: 2px;
+    gap: 0.4rem;
+    font-weight: 500;
   }
   .link-arrow svg {
-    transition: transform 0.25s;
+    transition: transform 0.3s var(--ease-out);
   }
   .link-arrow:hover svg {
     transform: translateX(4px);
@@ -147,10 +178,10 @@
     width: 100%;
     background: #fff;
     border: 1px solid var(--line);
-    border-radius: 3px;
-    padding: 0.95rem 1rem;
+    border-radius: 14px;
+    padding: 1rem 1.1rem;
     color: var(--ink);
-    font-size: 0.95rem;
+    font-size: 1rem;
     transition: border-color 0.2s, box-shadow 0.2s;
   }
   .field::placeholder {
@@ -159,65 +190,101 @@
   .field:focus {
     outline: none;
     border-color: var(--ink);
-    box-shadow: 0 0 0 3px rgba(196, 154, 69, 0.25);
+    box-shadow: 0 0 0 4px rgba(196, 154, 69, 0.22);
   }
 
-  /* ---------- Photo hover: slow push-in ---------- */
-  .photo-zoom img,
-  .photo-zoom video {
-    transition: transform 1.2s cubic-bezier(0.2, 0.7, 0.2, 1);
+  /* ---------- Media hover: slow push-in ---------- */
+  .media-zoom img,
+  .media-zoom video {
+    transition: transform 1.4s var(--ease-out);
   }
-  .photo-zoom:hover img,
-  .photo-zoom:hover video {
-    transform: scale(1.04);
+  .media-zoom:hover img,
+  .media-zoom:hover video {
+    transform: scale(1.035);
   }
 
-  /* ---------- One orchestrated entrance per page ---------- */
+  /* ---------- Scroll reveal (added by <Reveal>) ---------- */
+  .reveal {
+    opacity: 0;
+    transform: translateY(28px);
+    transition: opacity 1s var(--ease-out), transform 1s var(--ease-out);
+    transition-delay: var(--d, 0s);
+  }
+  .reveal.is-visible {
+    opacity: 1;
+    transform: none;
+  }
+
+  /* ---------- Page entrance on route change ---------- */
+  .page-enter {
+    animation: pageIn 0.6s var(--ease-out) both;
+  }
+
+  /* ---------- Hero headline: line-by-line rise ---------- */
   .rise {
-    animation: rise 0.9s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation: rise 1.1s var(--ease-out) both;
     animation-delay: var(--d, 0s);
   }
 
-  /* Media that runs out to the edge of the screen on wide layouts (magazine spread) */
-  .bleed-x {
-    overflow-x: clip;
+  /* ---------- Infinite marquee ---------- */
+  .marquee {
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
   }
-  @media (min-width: 1024px) {
-    .bleed-left {
-      margin-left: calc(-1 * (max(0px, (100vw - 1320px) / 2) + 2rem));
-      border-radius: 0;
-    }
-    .bleed-right {
-      margin-right: calc(-1 * (max(0px, (100vw - 1320px) / 2) + 2rem));
-      border-radius: 0;
-    }
+  .marquee-track {
+    display: flex;
+    width: max-content;
+    animation: marquee 38s linear infinite;
+  }
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
   }
 
   /* ---------- WhatsApp chat panel entrance ---------- */
   .animate-slideUp {
-    animation: slideUp 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+    animation: slideUp 0.45s var(--ease-out);
+  }
+
+  /* Hide scrollbars on horizontal scrollers */
+  .no-scrollbar {
+    scrollbar-width: none;
+  }
+  .no-scrollbar::-webkit-scrollbar {
+    display: none;
   }
 }
 
 @keyframes rise {
   from {
     opacity: 0;
-    transform: translateY(16px);
+    transform: translateY(0.35em);
   }
   to {
     opacity: 1;
     transform: none;
   }
 }
-
-@keyframes slideUp {
+@keyframes pageIn {
   from {
     opacity: 0;
-    transform: translateY(30px) scale(0.95);
   }
   to {
     opacity: 1;
-    transform: translateY(0) scale(1);
+  }
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(24px) scale(0.96);
+  }
+  to {
+    opacity: 1;
+    transform: none;
   }
 }
 
@@ -226,5 +293,14 @@
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+  .reveal {
+    opacity: 1;
+    transform: none;
+  }
+  .marquee-track {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
   }
 }

@@ -1,121 +1,135 @@
-import { Shield, Sparkles, Handshake, Award, Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { UserRound, Zap, Handshake, GraduationCap, ArrowRight, MapPin } from "lucide-react";
 import useSEO from "../hooks/useSEO";
 import PageHeader from "../components/PageHeader";
-import trustedPartners from "../assets/trusted_partners.webp";
+import Reveal from "../components/Reveal";
+import CountUp from "../components/CountUp";
+import ScrollHighlight from "../components/ScrollHighlight";
+import CtaBand from "../components/CtaBand";
 import logo from "../assets/logo-mark.webp";
 import stillFamily from "../assets/still-family.webp";
+import { STATS, GSTIN, MSME, OFFICES, FOUNDED } from "../data/site";
+
+const values = [
+  { icon: UserRound, title: "Advice that starts with you", text: "We learn about your family, income and business before recommending a single plan." },
+  { icon: Zap, title: "Fast, personal claim support", text: "One team stays with you from the first call to final settlement." },
+  { icon: Handshake, title: "Strong insurer partnerships", text: "We work with LIC, Star Health, ICICI, TATA AIG and 20+ other insurers." },
+  { icon: GraduationCap, title: "Experienced advisors", text: "Our advisors bring more than ten years of experience reading the fine print for you." },
+];
 
 export default function About() {
   useSEO({
-    title: "About Us | Why Choose Keerthi Enterprises India",
-    description: "Know why Keerthi Enterprises is India's most trusted insurance broking company with decades of experience. Advisors with 10+ years of experience, 10,000+ happy clients with 100% trust.",
+    title: "About Keerthi Enterprises | Insurance Brokers in Hyderabad since 2017",
+    description: "Since 2017 Keerthi Enterprises has helped 10,000+ families and businesses choose insurance with confidence. GST and MSME registered, with two offices in Hyderabad.",
     canonical: "/about",
   });
-
-  const features = [
-    { title: "Personalized Service", desc: "Understanding your unique family & business needs.", icon: Shield },
-    { title: "Fast Claim Support", desc: "Dedicated assistance throughout the claim settlement.", icon: Sparkles },
-    { title: "Strong Partnerships", desc: "Collaborating with LIC, Star Health, ICICI & TATA AIG.", icon: Handshake },
-    { title: "Expert Guidance", desc: "Professional advisors with 10+ years of experience navigating complex terms.", icon: Award }
-  ];
 
   return (
     <div className="flex flex-col">
       <PageHeader
-        title="Our Story"
-        subtitle="India's 100% Trusted Partner with Decades of Experience"
+        eyebrow="About us"
+        title="A Hyderabad firm built on trust."
+        intro={`Since ${FOUNDED}, we've helped more than 10,000 families and businesses choose insurance with confidence.`}
         image={stillFamily}
-        position="center 35%"
+        position="center 32%"
       />
 
-      {/* STATEMENT */}
-      <section className="bg-paper">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-12 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-4 flex justify-center lg:justify-start">
-            <img src={logo} alt="Keerthi Enterprises" className="w-48 h-48 md:w-72 md:h-72 object-contain" />
+      {/* Statement */}
+      <section className="bg-white">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-28 md:py-40 grid gap-12 lg:grid-cols-12">
+          <div className="lg:col-span-3">
+            <img src={logo} alt="Keerthi Enterprises crest" className="w-24 h-24 md:w-32 md:h-32 object-contain" />
           </div>
-          <div className="lg:col-span-8">
-            <h2 className="font-display text-5xl md:text-7xl leading-[0.95]">Commitment to Excellence</h2>
-            <p className="mt-8 text-xl md:text-2xl text-slate2 leading-relaxed max-w-3xl">
-              With decades of experience, Keerthi Enterprises has been India's trusted insurance broking partner, helping thousands of families and businesses across the nation protect what matters most. We believe in transparency and personalized care.
-            </p>
-          </div>
+          <ScrollHighlight
+            className="lg:col-span-9 display !font-medium text-[clamp(1.9rem,3.6vw,3.4rem)] !leading-[1.15] text-ink"
+            dimClass="opacity-[0.14]"
+            text="We believe insurance should be easy to understand, fair to buy and dependable when you claim. So we take the time to understand what you need, compare plans across more than twenty insurers, and stay with you long after the policy is issued."
+          />
         </div>
       </section>
 
-      {/* FEATURES — ruled grid, no cards */}
-      <section className="bg-white border-y border-line">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8">
-          <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-px bg-line">
-            {features.map((f) => {
-              const Icon = f.icon;
+      {/* Values */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32">
+          <Reveal>
+            <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)] max-w-2xl">What guides our work.</h2>
+          </Reveal>
+          <div className="mt-14 grid gap-px bg-ink/10 rounded-[24px] overflow-hidden sm:grid-cols-2">
+            {values.map((v, i) => {
+              const Icon = v.icon;
               return (
-                <div key={f.title} className="bg-white py-12 md:py-16 px-2 sm:px-8">
-                  <Icon size={22} strokeWidth={1.5} className="text-gold-deep" />
-                  <h3 className="font-display text-2xl md:text-[28px] mt-8 leading-tight">{f.title}</h3>
-                  <p className="text-[15px] text-slate2 leading-relaxed mt-4 max-w-[260px]">{f.desc}</p>
-                </div>
+                <Reveal key={v.title} delay={(i % 2) * 0.06} className="bg-paper p-8 md:p-12">
+                  <Icon size={26} strokeWidth={1.5} className="text-gold-deep" />
+                  <h3 className="mt-10 text-2xl md:text-3xl font-semibold tracking-[-0.03em]">{v.title}</h3>
+                  <p className="mt-3 text-[17px] text-slate2 leading-relaxed max-w-md">{v.text}</p>
+                </Reveal>
               );
             })}
           </div>
         </div>
       </section>
 
-      {/* RECOGNITION + CREDENTIALS */}
+      {/* Numbers */}
       <section className="bg-ink text-white">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-16 lg:grid-cols-12">
-          <div className="lg:col-span-7">
-            <h3 className="text-xs text-white/50 tracking-[0.2em] uppercase">Recognition & Trust</h3>
-            <dl className="mt-10 border-t border-white/15">
-              <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8 border-b border-white/15">
-                <dt className="order-2 text-base md:text-lg text-white/70">Happy Clients</dt>
-                <dd className="order-1 font-display text-5xl sm:text-6xl xl:text-7xl text-gold-light leading-none">10,000+</dd>
-              </div>
-              <div className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-2 py-8 border-b border-white/15">
-                <dt className="order-2 text-base md:text-lg text-white/70">Experience Experts</dt>
-                <dd className="order-1 font-display text-5xl sm:text-6xl xl:text-7xl text-gold-light leading-none">10+ Years</dd>
-              </div>
-            </dl>
-          </div>
-
-          <div className="lg:col-span-5 lg:pl-12 lg:border-l border-white/15">
-            <h2 className="text-xs text-white/50 tracking-[0.2em] uppercase">Verified Credentials</h2>
-            <dl className="mt-10 border-t border-white/15">
-              <div className="py-8 border-b border-white/15">
-                <dt className="text-sm text-white/60">GSTIN Registered</dt>
-                <dd className="mt-3 font-sans text-xl md:text-2xl font-semibold tracking-[0.08em] tabular-nums break-all">36AMZPL3954H1ZC</dd>
-              </div>
-              <div className="py-8 border-b border-white/15">
-                <dt className="text-sm text-white/60">MSME Certified</dt>
-                <dd className="mt-3 font-sans text-xl md:text-2xl font-semibold tracking-[0.08em] tabular-nums break-all">UDYAM-TS-02-0029886</dd>
-              </div>
-            </dl>
-          </div>
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32">
+          <dl className="grid grid-cols-2 lg:grid-cols-4 gap-y-14">
+            {[
+              { value: STATS.clients, suffix: "+", label: "Families and businesses served" },
+              { value: STATS.years, suffix: "+", label: "Years of advisory experience" },
+              { value: STATS.insurers, suffix: "+", label: "Insurance partners" },
+              { value: OFFICES.length, suffix: "", label: "Offices in Hyderabad" },
+            ].map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.08} className="pr-3 sm:pr-6 flex flex-col-reverse border-l border-white/15 pl-4 md:pl-8">
+                <dt className="mt-3 text-[15px] text-white/60 max-w-[12rem]">{s.label}</dt>
+                <dd className="display text-[clamp(1.85rem,6vw,5.5rem)] text-gold-light">
+                  <CountUp value={s.value} suffix={s.suffix} />
+                </dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
 
-      {/* PARTNERS */}
-      <section className="bg-paper">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6">
-            <h3 className="font-display text-5xl md:text-7xl leading-[0.95]">Our Insurance Partners</h3>
-            <p className="mt-8 text-xl text-slate2 leading-relaxed max-w-md">
-              Working with 20+ Leading Insurance Companies in India
+      {/* Credentials + offices */}
+      <section className="bg-white">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32 grid gap-16 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)]">Registered and accountable.</h2>
+            <p className="mt-6 text-lg text-slate2 leading-relaxed max-w-md">
+              Keerthi Enterprises is registered for GST and certified under the Government of India's MSME (Udyam) scheme.
             </p>
-            <a href="tel:+916309832224" className="btn btn-ink mt-10">
-              <Phone size={17} /> Speak with an Expert
-            </a>
+            <dl className="mt-10 border-t border-ink/10">
+              <div className="py-6 border-b border-ink/10 flex flex-wrap justify-between gap-2">
+                <dt className="text-slate2">GSTIN</dt>
+                <dd className="text-lg font-semibold tracking-[0.04em] tabular">{GSTIN}</dd>
+              </div>
+              <div className="py-6 border-b border-ink/10 flex flex-wrap justify-between gap-2">
+                <dt className="text-slate2">MSME (Udyam)</dt>
+                <dd className="text-lg font-semibold tracking-[0.04em] tabular break-all">{MSME}</dd>
+              </div>
+            </dl>
+          </Reveal>
+
+          <div className="lg:col-span-6 lg:col-start-7 grid gap-4 content-start">
+            {OFFICES.map((o, i) => (
+              <Reveal key={o.id} delay={i * 0.08}>
+                <Link to={`/locations#${o.id}`} className="group block rounded-[24px] bg-paper p-8 md:p-10 hover:bg-ink hover:text-white transition-colors duration-500">
+                  <p className="text-sm font-medium text-gold-deep group-hover:text-gold-light transition-colors">{o.type}</p>
+                  <h3 className="mt-3 text-2xl md:text-3xl font-semibold tracking-[-0.03em] flex items-center justify-between gap-4">
+                    {o.name}
+                    <ArrowRight size={22} className="shrink-0 transition-transform group-hover:translate-x-1" />
+                  </h3>
+                  <p className="mt-4 flex gap-3 text-slate2 group-hover:text-white/70 leading-relaxed transition-colors">
+                    <MapPin size={18} className="shrink-0 mt-1" /> {o.address}
+                  </p>
+                </Link>
+              </Reveal>
+            ))}
           </div>
-          <figure className="lg:col-span-6 max-w-[460px] w-full mx-auto lg:mr-0">
-            <img
-              src={trustedPartners}
-              alt="Keerthi Enterprises Insurance Partners - LIC, Star Health, TATA AIG, ICICI Lombard"
-              className="w-full h-auto border border-line rounded-md bg-white"
-              loading="lazy"
-            />
-          </figure>
         </div>
       </section>
+
+      <CtaBand title="Talk to someone who knows insurance." />
     </div>
   );
 }

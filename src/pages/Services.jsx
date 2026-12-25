@@ -1,64 +1,75 @@
-import { Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight } from "lucide-react";
 import useSEO from "../hooks/useSEO";
 import PageHeader from "../components/PageHeader";
 import SectionNav from "../components/SectionNav";
-import MotorInsuranceVisual from "../components/MotorInsuranceVisual";
-import HealthInsuranceVisual from "../components/HealthInsuranceVisual";
-import LifeInsuranceVisual from "../components/LifeInsuranceVisual";
-import NonMotorInsuranceVisual from "../components/NonMotorInsuranceVisual";
+import ServiceShell from "../components/ServiceShell";
+import Reveal from "../components/Reveal";
+import CtaBand from "../components/CtaBand";
 import servicesVideo from "../assets/services-video.mp4";
 import servicesPoster from "../assets/services-poster.jpg";
+import heroVideo from "../assets/hero-video.mp4";
 import heroPoster from "../assets/hero-poster.jpg";
+import { SERVICES, STATS } from "../data/site";
+
+const tones = ["white", "paper", "ink", "white"];
+
+const questions = [
+  { q: "Is your advice really free?", a: "Yes. Comparisons, consultations and claim support carry no fees." },
+  { q: "What do I need to buy a policy?", a: "Usually ID and address proof such as Aadhaar or PAN. For motor cover, your RC and previous policy." },
+  { q: "Can you help with a claim on an existing policy?", a: "Yes. Call or WhatsApp us and we'll coordinate with your insurer through to settlement." },
+];
 
 export default function Services() {
   useSEO({
-    title: "Insurance Services | Life, Health, Motor & Non-Motor Insurance India",
-    description: "Life Insurance, Health Insurance, Motor Insurance & Non-Motor (Commercial, Property, Fire, Marine) tailored for you. Best rates from top insurers.",
+    title: "Insurance Services | Life, Health, Motor & Business Insurance | Keerthi Enterprises",
+    description: "Life, health, motor and business (non-motor) insurance from 20+ insurers, with free advice and claim support from Keerthi Enterprises, Hyderabad.",
     canonical: "/services",
   });
 
-  const services = [
-    { id: "life-insurance", label: "Life Insurance", Visual: LifeInsuranceVisual },
-    { id: "health-insurance", label: "Health Insurance", Visual: HealthInsuranceVisual },
-    { id: "motor-insurance", label: "Motor Insurance", Visual: MotorInsuranceVisual },
-    { id: "non-motor-insurance", label: "Non-Motor Insurance", Visual: NonMotorInsuranceVisual },
-  ];
+  const navItems = SERVICES.map((s) => ({ id: s.id, label: s.name }));
 
   return (
     <div className="flex flex-col">
       <PageHeader
-        title="Our Offerings"
-        subtitle="Comprehensive Coverage for your life, health and assets"
+        eyebrow="Services"
+        title="Insurance for every part of your life."
+        intro={`One advisor for life, health, motor and business cover, with plans compared across ${STATS.insurers}+ insurers.`}
         image={servicesPoster}
         video={servicesVideo}
         position="center 60%"
+        caption="Hyderabad, at dusk"
       />
 
-      <SectionNav items={services} />
+      <SectionNav items={navItems} />
 
-      {services.map((service) => {
-        const Visual = service.Visual;
-        return (
-          <section key={service.id} id={service.id} className="scroll-mt-[128px]">
-            <Visual />
-          </section>
-        );
-      })}
+      {SERVICES.map((service, i) => (
+        <section key={service.id} id={service.id} className="scroll-mt-[124px]">
+          <ServiceShell service={service} tone={tones[i]} />
+        </section>
+      ))}
 
-      {/* Closing call band over photography */}
-      <section className="relative overflow-hidden bg-ink text-white">
-        <img src={heroPoster} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" />
-        <div className="absolute inset-0 bg-ink/50" />
-        <div className="relative max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32">
-          <div className="glass-dark rounded-md p-8 md:p-12 max-w-xl">
-            <h3 className="font-display text-5xl md:text-6xl">Need Help?</h3>
-            <p className="mt-4 text-lg text-white/80">Free consultation from our experts 24/7</p>
-            <a href="tel:+916309832224" className="btn btn-gold mt-8 tabular">
-              <Phone size={17} /> Call +91 63098 32224
-            </a>
-          </div>
+      {/* Quick answers */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32 grid gap-12 lg:grid-cols-12">
+          <Reveal className="lg:col-span-5">
+            <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)]">Before you choose.</h2>
+            <Link to="/faq" className="link-arrow mt-8 text-[15px]">
+              Read all questions <ArrowRight size={15} />
+            </Link>
+          </Reveal>
+          <dl className="lg:col-span-7">
+            {questions.map((item, i) => (
+              <Reveal key={item.q} delay={i * 0.06} className="py-7 border-t border-ink/10 first:border-t-0 first:pt-0">
+                <dt className="text-xl font-semibold tracking-[-0.02em]">{item.q}</dt>
+                <dd className="mt-2 text-slate2 leading-relaxed">{item.a}</dd>
+              </Reveal>
+            ))}
+          </dl>
         </div>
       </section>
+
+      <CtaBand video={heroVideo} poster={heroPoster} title="Not sure which cover you need?" text="Tell us about your family, vehicle or business, and we'll recommend options from leading insurers." />
     </div>
   );
 }

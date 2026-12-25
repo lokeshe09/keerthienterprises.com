@@ -6,7 +6,7 @@ import { useEffect, useRef, useState } from "react";
 // - Muting is set on the element itself before play(), because React does not
 //   write the `muted` attribute and iPhones refuse to autoplay without it.
 // - People who ask their device for less motion get the still poster instead.
-export default function LoopVideo({ src, poster, className = "", style, eager = false }) {
+export default function LoopVideo({ src, poster, className = "", style, eager = false, playing = true }) {
   const videoRef = useRef(null);
   const [prefersReducedMotion] = useState(
     () => window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ?? false
@@ -19,7 +19,8 @@ export default function LoopVideo({ src, poster, className = "", style, eager = 
     video.defaultMuted = true;
     video.setAttribute("muted", "");
 
-    const play = () => video.play().catch(() => {});
+    // `playing={false}` keeps the clip paused (e.g. an inactive slide).
+    const play = () => (playing ? video.play().catch(() => {}) : video.pause());
 
     if (!("IntersectionObserver" in window)) {
       play();
@@ -31,7 +32,7 @@ export default function LoopVideo({ src, poster, className = "", style, eager = 
     );
     observer.observe(video);
     return () => observer.disconnect();
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, playing]);
 
   if (prefersReducedMotion) {
     return <img src={poster} alt="" className={className} style={style} />;

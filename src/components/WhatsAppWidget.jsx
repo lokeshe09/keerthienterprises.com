@@ -8,7 +8,7 @@ export default function WhatsAppWidget() {
   const [showPopup, setShowPopup] = useState(false);
 
   const phoneNumber = "916309832224"; // Keerthi Enterprises WhatsApp number
-  const defaultMessage = "Hi! I'm interested in learning more about your insurance services. Please help me with:";
+  const defaultMessage = "Hello Keerthi Enterprises, I'd like some help with insurance.";
 
   // Nudge bubble: hidden for 7s, shows for 4.5s, then waits 14s before repeating.
   useEffect(() => {
@@ -53,9 +53,9 @@ export default function WhatsAppWidget() {
           bubbleVisible ? "opacity-100 translate-y-0 scale-100" : "opacity-0 translate-y-4 scale-95 pointer-events-none"
         }`}
       >
-        <div className="glass-ink rounded-md p-4 text-white flex items-center gap-3">
+        <div className="glass-ink rounded-2xl p-4 text-white flex items-center gap-3">
           <div className="relative shrink-0">
-            <div className="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light font-display text-base">
+            <div className="w-10 h-10 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center text-gold-light text-sm font-semibold">
               KE
             </div>
             <span className="absolute -bottom-0.5 -right-0.5 block h-3 w-3 rounded-full bg-[#25D366] ring-2 ring-navy">
@@ -64,11 +64,11 @@ export default function WhatsAppWidget() {
           </div>
           <div className="flex-1 min-w-0">
             <div className="flex items-center justify-between gap-1">
-              <span className="text-[11px] font-semibold text-gold-light tracking-[0.12em] uppercase">Keerthi Support</span>
+              <span className="text-xs font-semibold text-gold-light">Keerthi Enterprises</span>
               <span className="text-[10px] font-medium text-white/40">Just now</span>
             </div>
             <p className="text-[13px] text-white/85 font-medium leading-snug mt-1">
-              Hi there! 👋 How can we help you with insurance today?
+              Questions about cover or a claim? Chat with an advisor.
             </p>
           </div>
         </div>
@@ -107,15 +107,15 @@ export default function WhatsAppWidget() {
           id="whatsapp-panel"
           role="dialog"
           aria-label="WhatsApp chat with Keerthi Enterprises"
-          className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-xs glass-ink rounded-md overflow-hidden animate-slideUp text-white"
+          className="fixed bottom-24 right-6 z-50 w-[calc(100vw-3rem)] max-w-xs glass-ink rounded-[24px] overflow-hidden animate-slideUp text-white"
         >
           <div className="p-5 flex items-center gap-4 border-b border-white/10">
             <div className="w-12 h-12 rounded-full bg-gold/15 border border-gold/40 flex items-center justify-center flex-shrink-0">
-              <span className="text-gold-light font-display text-lg">KE</span>
+              <span className="text-gold-light text-base font-semibold">KE</span>
             </div>
             <div className="flex-grow">
-              <h3 className="text-white font-display text-xl leading-none">Keerthi</h3>
-              <p className="text-[#25D366] text-[11px] font-semibold mt-1">Verified Business</p>
+              <h3 className="text-white text-lg font-semibold tracking-[-0.02em] leading-none">Keerthi Enterprises</h3>
+              <p className="text-[#25D366] text-xs font-medium mt-1">Advisors available Mon – Sat</p>
             </div>
             <button
               type="button"
@@ -130,10 +130,10 @@ export default function WhatsAppWidget() {
           </div>
 
           <div className="p-5 max-h-[60vh] overflow-y-auto">
-            <div className="bg-white/[0.07] border border-white/10 rounded-md p-4 max-w-[90%]">
-              <p className="text-xs font-semibold text-gold-light mb-1.5">Welcome</p>
+            <div className="bg-white/[0.07] border border-white/10 rounded-2xl rounded-tl-md p-4 max-w-[90%]">
+              <p className="text-xs font-semibold text-gold-light mb-1.5">Hello</p>
               <p className="text-white/80 text-[13px] leading-relaxed">
-                Hi! Need an insurance quote or claim support? Our experts are online to help you.
+                Need a quote, a renewal or help with a claim? Send us a message and an advisor will reply on WhatsApp.
               </p>
               <p className="text-white/35 text-[10px] font-medium mt-2 text-right">
                 {new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" })}
@@ -145,9 +145,9 @@ export default function WhatsAppWidget() {
             <button
               type="button"
               onClick={handleStartChat}
-              className="w-full bg-[#25D366] hover:bg-[#20BA5C] text-white font-bold text-sm py-3.5 rounded-sm flex items-center justify-center gap-3 transition-colors"
+              className="w-full bg-[#25D366] hover:bg-[#20BA5C] text-white font-bold text-sm py-3.5 rounded-full flex items-center justify-center gap-3 transition-colors"
             >
-              Start WhatsApp
+              Continue on WhatsApp
             </button>
           </div>
         </div>

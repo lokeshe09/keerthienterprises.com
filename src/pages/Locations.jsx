@@ -1,92 +1,86 @@
-import { MapPin, Clock, ArrowUpRight } from "lucide-react";
+import { MapPin, Clock, ArrowUpRight, Phone } from "lucide-react";
 import useSEO from "../hooks/useSEO";
 import PageHeader from "../components/PageHeader";
+import Reveal from "../components/Reveal";
+import Marquee from "../components/Marquee";
+import CtaBand from "../components/CtaBand";
 import stillCity from "../assets/still-city.webp";
+import { OFFICES, HOURS, PHONE, TEL } from "../data/site";
+
+const regions = ["Telangana", "Andhra Pradesh", "Karnataka", "Tamil Nadu", "Maharashtra", "Delhi"];
 
 export default function Locations() {
   useSEO({
-    title: "Office Locations | Keerthi Enterprises India",
-    description: "Visit our headquarters in Hyderabad or connect from anywhere in India. Offices at ECIL & Gajularamaram.",
+    title: "Our Offices in Hyderabad | ECIL & Gajularamaram | Keerthi Enterprises",
+    description: "Visit Keerthi Enterprises at our ECIL head office or Gajularamaram branch in Hyderabad, or get advice anywhere in India by phone and WhatsApp.",
     canonical: "/locations",
   });
-
-  const locations = [
-    {
-      id: "ecil",
-      name: "Head Office - ECIL",
-      address: "H No: 42-553/2, Flat No: 104A, 3rd Floor, Green Hills Colony, Opp: Kapra Municipal Office, Moula-ali, Hyderabad – 500062, Telangana State",
-      mapUrl: "https://www.google.com/maps/place/17%C2%B028'13.0%22N+78%C2%B033'58.7%22E",
-      embed: "https://maps.google.com/maps?hl=en&q=17.4702873,78.5663147&t=m&z=17&output=embed",
-      type: "Primary Headquarters"
-    },
-    {
-      id: "gajularamaram",
-      name: "Branch - Gajularamaram",
-      address: "H.No. 266, 1st Floor, Gajularamaram Road, Near UMCC Hospital, Hyderabad – 500055",
-      mapUrl: "https://www.google.com/maps?q=17.5193611,78.42775",
-      embed: "https://www.google.com/maps?q=17.5193611,78.42775&z=17&output=embed",
-      type: "Regional Branch"
-    }
-  ];
 
   return (
     <div className="flex flex-col">
       <PageHeader
-        title="Our Locations"
-        subtitle="Headquartered in Hyderabad, Serving All India"
+        eyebrow="Locations"
+        title="Visit us in Hyderabad."
+        intro="Two offices in the city, and advice for clients anywhere in India by phone and WhatsApp."
         image={stillCity}
         position="center 55%"
       />
 
-      {locations.map((loc, i) => (
-        <section key={loc.id} id={loc.id} className={i === 0 ? "bg-paper" : "bg-white border-y border-line"}>
-          <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-24 grid gap-12 lg:grid-cols-12 items-center">
-            <div className={`lg:col-span-5 ${i === 1 ? "lg:order-2 lg:pl-8" : "lg:pr-8"}`}>
-              <p className="text-xs text-gold-deep tracking-[0.2em] uppercase">{loc.type}</p>
-              <h2 className="font-display text-4xl md:text-6xl leading-[0.95] mt-5">{loc.name}</h2>
+      {OFFICES.map((o, i) => (
+        <section key={o.id} id={o.id} className={i % 2 === 0 ? "bg-white" : "bg-paper"}>
+          <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32 grid gap-12 lg:grid-cols-12 lg:items-center">
+            <Reveal className={`lg:col-span-5 ${i % 2 === 1 ? "lg:order-2 lg:pl-6" : "lg:pr-6"}`}>
+              <p className="text-sm font-medium text-gold-deep">{o.type}</p>
+              <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)] mt-4">{o.name}</h2>
 
-              <dl className="mt-10 border-t border-ink/15">
-                <div className="flex gap-4 py-5 border-b border-ink/15">
-                  <dt><MapPin className="text-gold-deep mt-0.5" size={18} aria-label="Address" /></dt>
-                  <dd className="text-[16px] text-slate2 leading-relaxed">{loc.address}</dd>
+              <dl className="mt-10 border-t border-ink/10">
+                <div className="flex gap-4 py-5 border-b border-ink/10">
+                  <dt><MapPin size={18} className="text-gold-deep mt-1" /><span className="sr-only">Address</span></dt>
+                  <dd className="text-[17px] text-slate2 leading-relaxed">{o.address}</dd>
                 </div>
-                <div className="flex gap-4 py-5 border-b border-ink/15">
-                  <dt><Clock className="text-gold-deep mt-0.5" size={18} aria-label="Hours" /></dt>
-                  <dd className="text-[16px] text-slate2">Mon - Sat: 10:00 AM - 6:30 PM</dd>
+                <div className="flex gap-4 py-5 border-b border-ink/10">
+                  <dt><Clock size={18} className="text-gold-deep mt-1" /><span className="sr-only">Hours</span></dt>
+                  <dd className="text-[17px] text-slate2">{HOURS}</dd>
+                </div>
+                <div className="flex gap-4 py-5 border-b border-ink/10">
+                  <dt><Phone size={18} className="text-gold-deep mt-1" /><span className="sr-only">Phone</span></dt>
+                  <dd><a href={TEL} className="text-[17px] text-ink hover:text-gold-deep transition-colors tabular">{PHONE}</a></dd>
                 </div>
               </dl>
 
-              <a href={loc.mapUrl} target="_blank" rel="noreferrer" className="btn btn-ink mt-10">
-                Get Direction <ArrowUpRight size={16} />
+              <a href={o.mapUrl} target="_blank" rel="noopener noreferrer" className="btn btn-ink mt-10">
+                Get directions <ArrowUpRight size={17} />
               </a>
-            </div>
+            </Reveal>
 
-            <div className={`lg:col-span-7 ${i === 1 ? "lg:order-1" : ""}`}>
-              <div className="relative h-[340px] md:h-[480px] rounded-md overflow-hidden border border-line bg-line">
+            <Reveal delay={0.08} className={`lg:col-span-7 ${i % 2 === 1 ? "lg:order-1" : ""}`}>
+              <div className="relative h-[360px] md:h-[520px] rounded-[24px] overflow-hidden bg-line">
                 <iframe
-                  src={loc.embed}
-                  className="w-full h-full border-0 grayscale-[0.85] contrast-[1.05] hover:grayscale-0 transition-[filter] duration-500"
+                  src={o.embed}
+                  className="w-full h-full border-0 grayscale-[0.6] contrast-[1.05] hover:grayscale-0 transition-[filter] duration-700"
                   loading="lazy"
-                  title={`${loc.name} Map`}
+                  referrerPolicy="no-referrer-when-downgrade"
+                  title={`Map of ${o.name}`}
                 ></iframe>
               </div>
-            </div>
+            </Reveal>
           </div>
         </section>
       ))}
 
-      <section className="bg-ink text-white">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-16 md:py-20 grid gap-8 lg:grid-cols-12 lg:items-center">
-          <h2 className="lg:col-span-4 font-display text-4xl md:text-5xl">Pan India Service</h2>
-          <ul className="lg:col-span-8 flex flex-wrap gap-x-10 gap-y-4 font-display text-2xl md:text-3xl text-white/80">
-            {["Telangana", "Andhra", "Karnataka", "Tamil Nadu", "Maharashtra", "Delhi"].map(s => (
-              <li key={s} className="flex items-center gap-10 after:content-['·'] after:text-gold last:after:content-none">
-                {s}
-              </li>
-            ))}
-          </ul>
-        </div>
+      <section className="bg-ink text-white py-20 md:py-28 overflow-hidden">
+        <Reveal className="max-w-[1320px] mx-auto px-5 md:px-8">
+          <h2 className="display text-[clamp(2.25rem,4.5vw,3.75rem)] max-w-3xl">Serving clients across India.</h2>
+          <p className="mt-5 text-lg text-white/65 max-w-xl">Based in Hyderabad, we advise families and businesses in these states and beyond.</p>
+        </Reveal>
+        <Marquee
+          items={regions}
+          className="mt-14"
+          itemClassName="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold tracking-[-0.04em] text-white/30 hover:text-white transition-colors"
+        />
       </section>
+
+      <CtaBand title="Prefer to talk first?" text={`Call us on ${PHONE}, or send a WhatsApp message and we'll get back to you.`} />
     </div>
   );
 }

@@ -1,62 +1,59 @@
-import { Phone } from "lucide-react";
+import { Link } from "react-router-dom";
+import { ArrowRight, MessageCircle } from "lucide-react";
 import LoopVideo from "./LoopVideo";
+import Reveal from "./Reveal";
+import { waLink } from "../data/site";
 
-// One insurance line on the Services page, laid out like a magazine spread:
-// the clip runs out to the screen edge on one side, the details sit on the other.
+// One insurance line on the Services page, laid out like a product page:
+// name and promise, a cinematic clip, then a four-column spec row.
 const tones = {
-  paper: { section: "bg-paper text-ink", muted: "text-slate2", rule: "border-ink/15", accent: "text-gold-deep", link: "text-ink hover:text-gold-deep" },
-  white: { section: "bg-white text-ink", muted: "text-slate2", rule: "border-ink/15", accent: "text-gold-deep", link: "text-ink hover:text-gold-deep" },
-  ink: { section: "bg-ink text-white", muted: "text-white/65", rule: "border-white/15", accent: "text-gold-light", link: "text-white hover:text-gold-light" },
+  white: { section: "bg-white text-ink", muted: "text-slate2", rule: "border-ink/10", accent: "text-gold-deep", ghost: "btn-line-dark" },
+  paper: { section: "bg-paper text-ink", muted: "text-slate2", rule: "border-ink/10", accent: "text-gold-deep", ghost: "btn-line-dark" },
+  ink: { section: "bg-ink text-white", muted: "text-white/60", rule: "border-white/15", accent: "text-gold-light", ghost: "btn-line-light" },
 };
 
-export default function ServiceShell({ badge, title, photo, video, photoPos = "center", items = [], cta, reverse = false, tone = "paper" }) {
+export default function ServiceShell({ service, tone = "white" }) {
   const t = tones[tone];
   return (
-    <div className={`${t.section} bleed-x`}>
-      <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-16 md:py-24 lg:py-0 grid gap-12 lg:gap-20 lg:grid-cols-12 items-center">
-        {/* Clip — bleeds to the screen edge on wide screens */}
-        <div className={`lg:col-span-7 lg:py-0 ${reverse ? "lg:order-2" : ""}`}>
-          <div
-            className={`photo-zoom relative overflow-hidden rounded-md lg:rounded-none bg-navy aspect-[4/3] lg:aspect-auto lg:h-[min(78vh,720px)] ${
-              reverse ? "bleed-right" : "bleed-left"
-            }`}
-          >
-            {video ? (
-              <LoopVideo src={video} poster={photo} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: photoPos }} />
-            ) : (
-              <img src={photo} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: photoPos }} />
-            )}
-            <div className={`absolute inset-0 pointer-events-none ${tone === "ink" ? "bg-gradient-to-t from-ink/40 to-transparent" : "bg-gradient-to-t from-black/15 to-transparent"}`} />
-          </div>
+    <div className={t.section}>
+      <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32">
+        <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+          <Reveal className="lg:col-span-7">
+            <p className={`text-sm font-medium ${t.accent}`}>{service.kicker}</p>
+            <h2 className="display text-[clamp(2.75rem,6.5vw,6rem)] mt-4">{service.name}</h2>
+          </Reveal>
+          <Reveal delay={0.08} className="lg:col-span-5 lg:pb-2">
+            <p className={`text-lg md:text-xl leading-relaxed ${t.muted}`}>{service.summary}</p>
+            <div className="mt-8 flex flex-wrap gap-3">
+              <Link to="/contact" className={tone === "ink" ? "btn btn-gold" : "btn btn-ink"}>
+                Get a quote <ArrowRight size={17} className="arrow" />
+              </Link>
+              <a
+                href={waLink(`Hi Keerthi Enterprises, I'd like a quote for ${service.name.toLowerCase()}.`)}
+                target="_blank"
+                rel="noopener noreferrer"
+                className={`btn ${t.ghost}`}
+              >
+                <MessageCircle size={16} /> Enquire on WhatsApp
+              </a>
+            </div>
+          </Reveal>
         </div>
 
-        {/* Details */}
-        <div className={`lg:col-span-5 lg:py-24 ${reverse ? "lg:order-1" : ""}`}>
-          <p className={`text-xs tracking-[0.24em] uppercase ${t.accent}`}>{badge}</p>
-          <h2 className="font-display text-[44px] min-[400px]:text-[52px] md:text-6xl xl:text-7xl leading-[0.95] mt-5">{title}</h2>
-
-          {items.length > 0 && (
-            <ul className={`mt-10 border-t ${t.rule}`}>
-              {items.map((item) => {
-                const Icon = item.icon;
-                return (
-                  <li key={item.title} className={`flex items-center gap-4 py-4 border-b ${t.rule}`}>
-                    {Icon && <Icon size={18} strokeWidth={1.6} className={t.accent} />}
-                    <span className="text-[17px] font-medium">{item.title}</span>
-                    {item.desc && <span className={`ml-auto text-sm text-right ${t.muted}`}>{item.desc}</span>}
-                  </li>
-                );
-              })}
-            </ul>
-          )}
-
-          <div className="mt-10 flex flex-wrap items-center gap-x-8 gap-y-5">
-            {cta}
-            <a href="tel:+916309832224" className={`inline-flex items-center gap-2 text-[15px] font-semibold tabular transition-colors ${t.link}`}>
-              <Phone size={15} className={t.accent} /> +91 63098 32224
-            </a>
+        <Reveal className="mt-12 md:mt-16">
+          <div className="media-zoom relative overflow-hidden rounded-[20px] md:rounded-[28px] aspect-[4/3] sm:aspect-[16/9] lg:aspect-[2.2/1] bg-navy">
+            <LoopVideo src={service.video} poster={service.poster} className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: service.pos }} />
           </div>
-        </div>
+        </Reveal>
+
+        <ul className="mt-12 md:mt-16 grid gap-y-8 sm:grid-cols-2 lg:grid-cols-4">
+          {service.points.map((p, i) => (
+            <Reveal as="li" key={p.title} delay={i * 0.06} className={`pt-6 border-t ${t.rule} sm:pr-8`}>
+              <h3 className="text-xl font-semibold tracking-[-0.02em]">{p.title}</h3>
+              <p className={`mt-2 ${t.muted}`}>{p.desc}</p>
+            </Reveal>
+          ))}
+        </ul>
       </div>
     </div>
   );

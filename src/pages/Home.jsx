@@ -1,210 +1,282 @@
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { Phone, MapPin, Mail, Share2, ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight, Phone, ArrowLeft, Star, ShieldCheck, FileCheck2, MessageCircle, SlidersHorizontal, BadgeCheck } from "lucide-react";
 import useSEO from "../hooks/useSEO";
-import trustedPartners from "../assets/trusted_partners.webp";
-import claimsProcess from "../assets/claims_process.webp";
+import { prefersReducedMotion } from "../hooks/useInView";
+import LoopVideo from "../components/LoopVideo";
+import Reveal from "../components/Reveal";
+import CountUp from "../components/CountUp";
+import Marquee from "../components/Marquee";
+import ServicesScrolly from "../components/ServicesScrolly";
+import CtaBand from "../components/CtaBand";
 import heroVideo from "../assets/hero-video.mp4";
 import heroPoster from "../assets/hero-poster.jpg";
-import LoopVideo from "../components/LoopVideo";
-import lifeVideo from "../assets/svc-life.mp4";
-import lifePoster from "../assets/svc-life.webp";
-import healthVideo from "../assets/svc-health.mp4";
-import healthPoster from "../assets/svc-health.webp";
-import motorVideo from "../assets/svc-motor.mp4";
-import motorPoster from "../assets/svc-motor.webp";
-import nonMotorVideo from "../assets/svc-nonmotor.mp4";
-import nonMotorPoster from "../assets/svc-nonmotor.webp";
+import stillFamily from "../assets/still-family.webp";
+import { PHONE, TEL, HOURS, GSTIN, MSME, STATS, INSURERS, TESTIMONIALS } from "../data/site";
+
+const steps = [
+  { title: "Tell us what you need", text: "Call, WhatsApp or visit us. We take time to understand your family, vehicle or business before we suggest anything." },
+  { title: "We compare the market", text: `We compare plans from ${STATS.insurers}+ insurers and explain the differences in plain language: cover, exclusions and price.` },
+  { title: "You choose, we set it up", text: "Pick the plan that fits your budget. We handle the forms, documents and policy issuance." },
+  { title: "We stay for the claim", text: "When you need to claim, we deal with the paperwork and follow up with the insurer until it's settled." },
+];
 
 export default function Home() {
   useSEO({
-    title: "India's Trusted Insurance Broker | Keerthi Enterprises",
+    title: "Keerthi Enterprises | Life, Health, Motor & Business Insurance in Hyderabad",
     description:
-      "Keerthi Enterprises - India's #1 trusted insurance broking company with decades of experience. 100% Trust & Expert guidance for Life, Health, Motor & Non-Motor Insurance. 10,000+ happy customers.",
+      "Insurance broking for families and businesses. Compare plans from 20+ insurers, get free expert advice and end-to-end claim support. Offices in ECIL and Gajularamaram, Hyderabad.",
     canonical: "/",
   });
 
-  const stats = [
-    { label: "Of Experiences", value: "Decades" },
-    { label: "Experience Experts", value: "10+ Years" },
-    { label: "Coverage", value: "Pan India" },
-    { label: "Happy Customers", value: "Ten Thousands of" },
-    { label: "Claim Assistance", value: "End-To-End" },
-    { label: "Trusted Partners", value: "Top Insurers" },
-  ];
-  const [leadStat, ...otherStats] = stats;
+  // ---- Hero: footage settles into a rounded panel as you scroll away ----
+  const mediaRef = useRef(null);
+  const copyRef = useRef(null);
+  useEffect(() => {
+    if (prefersReducedMotion()) return;
+    let frame = 0;
+    const update = () => {
+      frame = 0;
+      const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
+      if (mediaRef.current) {
+        mediaRef.current.style.transform = `scale(${1 - 0.06 * p})`;
+        mediaRef.current.style.borderRadius = `${32 * p}px`;
+      }
+      if (copyRef.current) {
+        copyRef.current.style.transform = `translateY(${-70 * p}px)`;
+        copyRef.current.style.opacity = String(1 - Math.min(1, p * 1.3));
+      }
+    };
+    const onScroll = () => {
+      if (!frame) frame = requestAnimationFrame(update);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      if (frame) cancelAnimationFrame(frame);
+    };
+  }, []);
 
-  const services = [
-    { title: "Life Insurance", desc: "Term, Whole Life & ULIPs", link: "/services#life-insurance", image: lifePoster, video: lifeVideo, tile: "lg:col-span-7 h-[420px] lg:h-[560px]", pos: "center center" },
-    { title: "Health Insurance", desc: "Family Floater & Cashless", link: "/services#health-insurance", image: healthPoster, video: healthVideo, tile: "lg:col-span-5 h-[420px] lg:h-[560px]", pos: "45% center" },
-    { title: "Motor Insurance", desc: "Car & Bike, 24/7 Support", link: "/services#motor-insurance", image: motorPoster, video: motorVideo, tile: "lg:col-span-5 h-[380px] lg:h-[420px]", pos: "40% center" },
-    { title: "Non-Motor Insurance", desc: "Property, Fire & Cargo", link: "/services#non-motor-insurance", image: nonMotorPoster, video: nonMotorVideo, tile: "lg:col-span-7 h-[380px] lg:h-[420px]", pos: "center center" },
-  ];
+  // ---- Testimonials carousel ----
+  const [quote, setQuote] = useState(0);
+  const t = TESTIMONIALS[quote];
+  const step = (d) => setQuote((q) => (q + d + TESTIMONIALS.length) % TESTIMONIALS.length);
 
   return (
     <div className="flex flex-col">
       {/* ================= HERO ================= */}
-      <section className="relative min-h-[100svh] flex items-end overflow-hidden bg-ink text-white">
-        <div className="absolute inset-0" aria-hidden="true">
+      <section className="relative h-[100svh] min-h-[640px] bg-ink text-white overflow-hidden">
+        <div ref={mediaRef} className="absolute inset-0 overflow-hidden will-change-transform origin-center" aria-hidden="true">
           <LoopVideo src={heroVideo} poster={heroPoster} eager className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/30"></div>
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/75 via-ink/20 to-transparent"></div>
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent" />
         </div>
 
-        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 md:px-8 pt-40 pb-12 md:pb-16 grid gap-12 xl:grid-cols-[1fr_340px] xl:items-end">
-          <div>
-            <p className="rise text-[12px] md:text-[13px] text-gold-light tracking-[0.32em] uppercase">
-              Insurance Broking Services
+        <div ref={copyRef} className="relative z-10 h-full max-w-[1320px] mx-auto px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20">
+          <h1 className="display text-[clamp(3.25rem,9vw,9rem)] max-w-5xl">
+            <span className="rise block">Protect what</span>
+            <span className="rise block" style={{ "--d": "0.1s" }}>matters most.</span>
+          </h1>
+          <div className="mt-8 md:mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
+            <p className="rise lg:col-span-6 text-lg md:text-xl text-white/80 leading-relaxed max-w-xl" style={{ "--d": "0.22s" }}>
+              Life, health, motor and business insurance from India's leading insurers. Compared for you, set up for you, and supported at every claim.
             </p>
-            <h1 className="rise font-display text-[46px] leading-[0.95] min-[400px]:text-[56px] sm:text-[80px] md:text-[96px] xl:text-[112px] 2xl:text-[124px] sm:leading-[0.92] mt-5" style={{ "--d": "0.08s" }}>
-              Keerthi<br />Enterprises
-            </h1>
-            <p className="rise mt-7 text-lg md:text-xl text-white/80 max-w-md leading-relaxed" style={{ "--d": "0.18s" }}>
-              India's 100% Trusted Partner with Decades of Experience
-            </p>
-
-            <div className="rise mt-10 flex flex-wrap gap-3" style={{ "--d": "0.28s" }}>
-              <a href="tel:+916309832224" className="btn btn-gold">
-                <Phone size={17} /> Call
+            <div className="rise lg:col-span-6 flex flex-wrap gap-3 lg:justify-end" style={{ "--d": "0.32s" }}>
+              <Link to="/contact" className="btn btn-gold">
+                Get a free quote <ArrowRight size={17} className="arrow" />
+              </Link>
+              <a href={TEL} className="btn btn-line-light tabular">
+                <Phone size={16} /> {PHONE}
               </a>
-              <a
-                href="https://www.google.com/maps/place/17%C2%B028'13.0%22N+78%C2%B033'58.7%22E"
-                target="_blank"
-                rel="noreferrer"
-                className="btn btn-line-light"
-              >
-                <MapPin size={17} /> Direction
-              </a>
-              <a href="mailto:keerthienterpriseshyd1972@gmail.com" className="btn btn-line-light">
-                <Mail size={17} /> Mail
-              </a>
-              {typeof navigator !== "undefined" && navigator.share && (
-                <button
-                  onClick={() => navigator.share({ title: 'Keerthi Enterprises', url: window.location.href }).catch(() => {})}
-                  className="btn btn-line-light"
-                >
-                  <Share2 size={17} /> Share
-                </button>
-              )}
             </div>
           </div>
-
-          {/* Credentials plate */}
-          <dl className="rise glass-dark rounded-md divide-y divide-white/15 text-sm max-w-md xl:max-w-none" style={{ "--d": "0.4s" }}>
-            <div className="px-5 py-4">
-              <dt className="text-[11px] text-white/55 tracking-[0.16em] uppercase">Official Support</dt>
-              <dd className="mt-1 text-white">Mon - Sat: 10:00 AM - 6:30 PM</dd>
-            </div>
-            <div className="px-5 py-4">
-              <dt className="text-[11px] text-white/55 tracking-[0.16em] uppercase">GSTIN Registered</dt>
-              <dd className="mt-1 text-white tabular">36AMZPL3954H1ZC</dd>
-            </div>
-            <div className="px-5 py-4">
-              <dt className="text-[11px] text-white/55 tracking-[0.16em] uppercase">MSME Certified</dt>
-              <dd className="mt-1 text-white tabular">UDYAM-TS-02-0029886</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      {/* ================= FACTS ================= */}
-      <section className="bg-paper">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-6">
-            <p className="font-display text-[68px] min-[400px]:text-[80px] sm:text-[112px] xl:text-[132px] leading-[0.85] text-ink">{leadStat.value}</p>
-            <p className="mt-5 text-lg text-slate2">{leadStat.label}</p>
-          </div>
-          <dl className="lg:col-span-6 border-t border-ink/15">
-            {otherStats.map((stat) => (
-              <div key={stat.label} className="flex items-baseline justify-between gap-6 py-5 border-b border-ink/15">
-                <dt className="text-[15px] text-slate2">{stat.label}</dt>
-                <dd className="font-display text-2xl md:text-4xl text-ink text-right">{stat.value}</dd>
-              </div>
+      {/* ================= NUMBERS ================= */}
+      <section className="bg-white">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
+          <Reveal>
+            <h2 className="display text-[clamp(2.25rem,5vw,4.5rem)] max-w-4xl">
+              Trusted by families and businesses across India.
+            </h2>
+          </Reveal>
+          <dl className="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-y-12 border-t border-ink/10">
+            {[
+              { value: STATS.clients, suffix: "+", label: "Clients protected" },
+              { value: STATS.years, suffix: "+", label: "Years of experience" },
+              { value: STATS.insurers, suffix: "+", label: "Insurance partners" },
+              { value: STATS.hospitals, suffix: "+", label: "Cashless network hospitals" },
+            ].map((s, i) => (
+              <Reveal key={s.label} delay={i * 0.08} className="pt-8 pr-3 sm:pr-6 flex flex-col-reverse">
+                <dt className="mt-3 text-[15px] text-slate2">{s.label}</dt>
+                <dd className="display text-[clamp(1.85rem,5.5vw,5rem)] text-ink">
+                  <CountUp value={s.value} suffix={s.suffix} />
+                </dd>
+              </Reveal>
             ))}
           </dl>
         </div>
       </section>
 
-      {/* ================= SERVICES ================= */}
-      <section className="bg-ink text-white">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28">
-          <div className="flex flex-wrap items-end justify-between gap-6 mb-12">
-            <h2 className="font-display text-5xl md:text-7xl">Our Services</h2>
-            <Link to="/services" className="link-arrow text-gold-light">
-              View All <ArrowRight size={16} />
+      {/* ================= SERVICES (pinned on desktop) ================= */}
+      <ServicesScrolly />
+
+      {/* ================= INSURERS ================= */}
+      <section className="bg-white py-20 md:py-28 border-b border-line">
+        <Reveal className="max-w-[1320px] mx-auto px-5 md:px-8 flex flex-wrap items-end justify-between gap-4">
+          <p className="text-[15px] text-slate2">Plans from India's leading insurers, and {STATS.insurers}+ partners in total.</p>
+          <Link to="/about" className="link-arrow text-[15px] text-ink">
+            Why insurers work with us <ArrowRight size={15} />
+          </Link>
+        </Reveal>
+        <Marquee
+          items={INSURERS}
+          className="mt-10"
+          itemClassName="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold tracking-[-0.04em] text-ink/25 hover:text-ink transition-colors"
+        />
+      </section>
+
+      {/* ================= HOW WE WORK ================= */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36 grid gap-14 lg:grid-cols-12">
+          <div className="lg:col-span-5">
+            <div className="lg:sticky lg:top-32">
+              <Reveal>
+                <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">How we work.</h2>
+                <p className="mt-6 text-lg text-slate2 max-w-md leading-relaxed">
+                  Four steps, one point of contact, and no fees for our advice.
+                </p>
+              </Reveal>
+            </div>
+          </div>
+          <ol className="lg:col-span-7">
+            {steps.map((s, i) => (
+              <Reveal as="li" key={s.title} className="grid grid-cols-[auto_1fr] gap-6 md:gap-10 py-10 border-t border-ink/10 first:border-t-0 first:pt-0">
+                <span className="text-sm font-medium text-gold-deep tabular pt-2">0{i + 1}</span>
+                <div>
+                  <h3 className="text-2xl md:text-3xl font-semibold tracking-[-0.03em]">{s.title}</h3>
+                  <p className="mt-3 text-[17px] text-slate2 leading-relaxed max-w-lg">{s.text}</p>
+                </div>
+              </Reveal>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* ================= WHY US (bento) ================= */}
+      <section className="bg-white">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
+          <Reveal>
+            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)] max-w-3xl">Why clients stay with us.</h2>
+          </Reveal>
+
+          <div className="mt-14 md:mt-20 grid gap-4 lg:grid-cols-6 lg:auto-rows-[minmax(260px,auto)]">
+            {/* Feature: advice is free */}
+            <Reveal className="media-zoom relative overflow-hidden rounded-[24px] bg-ink text-white min-h-[420px] lg:col-span-3 lg:row-span-2">
+              <img src={stillFamily} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
+              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
+              <div className="glass-dark absolute left-4 right-4 bottom-4 md:left-6 md:right-6 md:bottom-6 rounded-2xl p-6 md:p-8">
+                <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.04em]">Our advice is free.</h3>
+                <p className="mt-3 text-white/80 leading-relaxed max-w-md">
+                  Comparisons, consultations and claim support cost you nothing.
+                </p>
+              </div>
+            </Reveal>
+
+            <Reveal delay={0.05} className="rounded-[24px] bg-paper p-8 md:p-10 lg:col-span-3 flex flex-col">
+              <FileCheck2 size={26} strokeWidth={1.5} className="text-gold-deep" />
+              <h3 className="mt-auto pt-10 text-2xl md:text-3xl font-semibold tracking-[-0.03em]">Claims, handled end to end.</h3>
+              <p className="mt-3 text-slate2 leading-relaxed max-w-md">We prepare the paperwork, coordinate with the insurer directly and keep you updated until settlement.</p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="rounded-[24px] bg-ink text-white p-8 md:p-10 lg:col-span-3 flex flex-col">
+              <ShieldCheck size={26} strokeWidth={1.5} className="text-gold-light" />
+              <p className="mt-auto pt-10 display text-6xl md:text-7xl text-gold-light">
+                <CountUp value={STATS.hospitals} suffix="+" />
+              </p>
+              <p className="mt-3 text-white/75 leading-relaxed">network hospitals offering cashless treatment with our partner health plans.</p>
+            </Reveal>
+
+            <Reveal className="rounded-[24px] bg-paper p-8 lg:col-span-2 flex flex-col">
+              <MessageCircle size={24} strokeWidth={1.5} className="text-gold-deep" />
+              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Renew on WhatsApp.</h3>
+              <p className="mt-2 text-slate2 leading-relaxed">Send a photo of your current policy. We'll compare renewal options across insurers.</p>
+            </Reveal>
+
+            <Reveal delay={0.05} className="rounded-[24px] bg-paper p-8 lg:col-span-2 flex flex-col">
+              <SlidersHorizontal size={24} strokeWidth={1.5} className="text-gold-deep" />
+              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Cover, tailored.</h3>
+              <p className="mt-2 text-slate2 leading-relaxed">Add riders like critical illness, zero depreciation, personal accident or hospital daily cash.</p>
+            </Reveal>
+
+            <Reveal delay={0.1} className="rounded-[24px] border border-line p-8 lg:col-span-2 flex flex-col">
+              <BadgeCheck size={24} strokeWidth={1.5} className="text-gold-deep" />
+              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Registered and verified.</h3>
+              <dl className="mt-3 space-y-1 text-[15px] text-slate2">
+                <div className="flex gap-2"><dt>GSTIN</dt><dd className="text-ink tabular">{GSTIN}</dd></div>
+                <div className="flex gap-2"><dt>MSME</dt><dd className="text-ink tabular break-all">{MSME}</dd></div>
+              </dl>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ================= CLIENT VOICES ================= */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
+          <div className="flex flex-wrap items-center justify-between gap-6">
+            <p className="flex items-center gap-3 text-[15px] text-slate2">
+              <span className="flex gap-0.5" aria-hidden="true">
+                {[0, 1, 2, 3, 4].map((i) => <Star key={i} size={15} className="fill-gold text-gold" />)}
+              </span>
+              Rated {STATS.rating} out of 5 by our clients
+            </p>
+            <div className="flex items-center gap-2">
+              <button type="button" onClick={() => step(-1)} className="w-11 h-11 rounded-full border border-ink/15 flex items-center justify-center hover:border-ink transition-colors" aria-label="Previous review">
+                <ArrowLeft size={18} />
+              </button>
+              <button type="button" onClick={() => step(1)} className="w-11 h-11 rounded-full border border-ink/15 flex items-center justify-center hover:border-ink transition-colors" aria-label="Next review">
+                <ArrowRight size={18} />
+              </button>
+            </div>
+          </div>
+
+          <figure key={quote} className="mt-12 page-enter" aria-live="polite">
+            <blockquote className="display !font-medium text-[clamp(2rem,4.6vw,4.25rem)] !leading-[1.08] max-w-5xl">
+              “{t.text}”
+            </blockquote>
+            <figcaption className="mt-10 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+              <span className="text-lg font-semibold">{t.name}</span>
+              <span className="text-slate2">{t.role}, {t.service.toLowerCase()}</span>
+            </figcaption>
+          </figure>
+
+          <div className="mt-12 flex items-center justify-between gap-6">
+            <div className="flex gap-2" role="group" aria-label="Choose review">
+              {TESTIMONIALS.map((r, i) => (
+                <button
+                  key={r.name}
+                  type="button"
+                  onClick={() => setQuote(i)}
+                  aria-label={`Review from ${r.name}`}
+                  aria-current={i === quote ? "true" : undefined}
+                  className={`h-1.5 rounded-full transition-all duration-500 ${i === quote ? "w-10 bg-ink" : "w-4 bg-ink/20 hover:bg-ink/40"}`}
+                />
+              ))}
+            </div>
+            <Link to="/testimonials" className="link-arrow text-[15px]">
+              All client stories <ArrowRight size={15} />
             </Link>
           </div>
-
-          <div className="grid gap-4 lg:grid-cols-12">
-            {services.map((service) => (
-              <Link
-                key={service.title}
-                to={service.link}
-                className={`photo-zoom group relative overflow-hidden rounded-md bg-navy ${service.tile}`}
-              >
-                <LoopVideo
-                  src={service.video}
-                  poster={service.image}
-                  className="absolute inset-0 w-full h-full object-cover"
-                  style={{ objectPosition: service.pos }}
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-                <div className="glass-dark absolute left-4 right-4 bottom-4 sm:right-auto sm:min-w-[320px] rounded-md p-5 flex items-end justify-between gap-6">
-                  <div>
-                    <h3 className="font-display text-2xl md:text-3xl">{service.title}</h3>
-                    <p className="text-sm text-white/75 mt-1">{service.desc}</p>
-                  </div>
-                  <span className="w-10 h-10 rounded-full border border-white/30 flex items-center justify-center shrink-0 group-hover:bg-gold group-hover:border-gold group-hover:text-ink transition-colors">
-                    <ArrowUpRight size={18} />
-                  </span>
-                </div>
-              </Link>
-            ))}
-          </div>
         </div>
       </section>
 
-      {/* ================= PROCESS ================= */}
-      <section className="bg-paper">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12 items-center">
-          <div className="lg:col-span-6 lg:pr-8">
-            <h2 className="font-display text-5xl md:text-7xl text-ink leading-[0.95]">Hassle-Free Process</h2>
-            <p className="mt-10 pl-6 border-l-2 border-gold text-xl md:text-2xl text-slate2 leading-relaxed max-w-md">
-              Transparent. Quick. Reliable Settlement Assistance.
-            </p>
-          </div>
-          <figure className="lg:col-span-6 relative max-w-[460px] w-full mx-auto lg:mr-0">
-            <div className="absolute -inset-3 md:-inset-5 translate-x-5 translate-y-5 md:translate-x-8 md:translate-y-8 border border-gold/60 rounded-md" aria-hidden="true" />
-            <div className="relative bg-white p-3 rounded-md shadow-[0_30px_60px_-30px_rgba(10,20,40,0.45)]">
-              <img
-                src={claimsProcess}
-                alt="Keerthi Enterprises Insurance Process - Submission, Verification, Approval, Settlement"
-                className="w-full h-auto rounded-sm"
-                loading="lazy"
-              />
-            </div>
-          </figure>
-        </div>
-      </section>
+      <CtaBand
+        title="Let's find the right cover for you."
+        text={`Talk to an advisor today, free of charge. ${HOURS}.`}
+      />
 
-      {/* ================= PARTNERS ================= */}
-      <section className="bg-white border-t border-line">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-20 md:py-28 grid gap-14 lg:grid-cols-12 items-center">
-          <figure className="lg:col-span-6 order-2 lg:order-1 max-w-[460px] w-full mx-auto lg:ml-0">
-            <img
-              src={trustedPartners}
-              alt="Trusted Partners - LIC, Star Health, TATA AIG, ICICI Lombard"
-              className="w-full h-auto border border-line rounded-md"
-              loading="lazy"
-            />
-          </figure>
-          <div className="lg:col-span-6 order-1 lg:order-2">
-            <h2 className="font-display text-5xl md:text-7xl text-ink leading-[0.95]">Our Insurance Partners</h2>
-            <p className="mt-8 text-lg md:text-xl text-slate2 leading-relaxed max-w-md">
-              We collaborate with top-tier insurance providers to bring you the best deals.
-            </p>
-          </div>
-        </div>
-      </section>
     </div>
   );
 }

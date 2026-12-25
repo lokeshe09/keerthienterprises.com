@@ -31,9 +31,9 @@ export default function SectionNav({ items }) {
   return (
     <nav
       aria-label="Services"
-      className="sticky top-[72px] z-40 bg-ink/75 backdrop-blur-xl backdrop-saturate-150 border-b border-white/10 text-white"
+      className="sticky top-[72px] z-40 bg-ink/80 backdrop-blur-2xl backdrop-saturate-150 border-b border-white/10 text-white"
     >
-      <ul className="max-w-[1320px] mx-auto px-5 md:px-8 flex gap-6 md:gap-10 overflow-x-auto [scrollbar-width:none] [&::-webkit-scrollbar]:hidden">
+      <ul className="max-w-[1320px] mx-auto px-5 md:px-8 flex gap-1 overflow-x-auto no-scrollbar py-2.5">
         {items.map((item) => {
           const isActive = active === item.id;
           return (
@@ -42,10 +42,8 @@ export default function SectionNav({ items }) {
                 href={`#${item.id}`}
                 onClick={(e) => go(e, item.id)}
                 aria-current={isActive ? "true" : undefined}
-                className={`relative block py-4 text-[14px] font-medium transition-colors ${
-                  isActive
-                    ? "text-white after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:bg-gold"
-                    : "text-white/55 hover:text-white"
+                className={`block px-4 py-2 rounded-full text-[14px] font-medium whitespace-nowrap transition-colors ${
+                  isActive ? "bg-white text-ink" : "text-white/65 hover:text-white"
                 }`}
               >
                 {item.label}

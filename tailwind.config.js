@@ -15,8 +15,8 @@ export default {
         mist: "#A3AEC2",
       },
       fontFamily: {
-        display: ["Marcellus", "Georgia", "serif"],
-        sans: ['"Schibsted Grotesk"', "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
+        display: ["Geist", "system-ui", "-apple-system", "Segoe UI", "sans-serif"],
+        sans: ["Geist", "system-ui", "-apple-system", "Segoe UI", "Roboto", "sans-serif"],
       },
     },
   },
