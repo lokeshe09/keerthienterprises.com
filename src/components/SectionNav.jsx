@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { scrollToTarget } from "../lib/smoothScroll";
 
 // Frosted-glass sub-menu that sticks under the main header and highlights
 // the section currently on screen.
@@ -24,7 +25,8 @@ export default function SectionNav({ items }) {
 
   const go = (e, id) => {
     e.preventDefault();
-    document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+    const el = document.getElementById(id);
+    if (el) scrollToTarget(el);
     window.history.replaceState(null, "", `#${id}`);
   };
 

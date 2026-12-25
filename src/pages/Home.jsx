@@ -1,17 +1,21 @@
 import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
-import { ArrowRight, Phone, ArrowLeft, Star, ShieldCheck, FileCheck2, MessageCircle, SlidersHorizontal, BadgeCheck } from "lucide-react";
+import { ArrowRight, Phone, ArrowLeft, Star, BadgeCheck, Wallet, SlidersHorizontal } from "lucide-react";
 import useSEO from "../hooks/useSEO";
 import { prefersReducedMotion } from "../hooks/useInView";
 import LoopVideo from "../components/LoopVideo";
 import Reveal from "../components/Reveal";
+import SplitHeading from "../components/SplitHeading";
 import CountUp from "../components/CountUp";
 import Marquee from "../components/Marquee";
+import QuoteStarter from "../components/QuoteStarter";
+import OpenBadge from "../components/OpenBadge";
 import ServicesScrolly from "../components/ServicesScrolly";
+import CoverEstimator from "../components/CoverEstimator";
 import CtaBand from "../components/CtaBand";
+import { ComparisonMock, ChatMock, ClaimMock } from "../components/ProductMocks";
 import heroVideo from "../assets/hero-video.mp4";
 import heroPoster from "../assets/hero-poster.jpg";
-import stillFamily from "../assets/still-family.webp";
 import { PHONE, TEL, HOURS, GSTIN, MSME, STATS, INSURERS, TESTIMONIALS } from "../data/site";
 
 const steps = [
@@ -29,9 +33,8 @@ export default function Home() {
     canonical: "/",
   });
 
-  // ---- Hero: footage settles into a rounded panel as you scroll away ----
+  // ---- Hero footage settles into a rounded panel as you scroll away ----
   const mediaRef = useRef(null);
-  const copyRef = useRef(null);
   useEffect(() => {
     if (prefersReducedMotion()) return;
     let frame = 0;
@@ -39,12 +42,9 @@ export default function Home() {
       frame = 0;
       const p = Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * 0.9)));
       if (mediaRef.current) {
-        mediaRef.current.style.transform = `scale(${1 - 0.06 * p})`;
+        mediaRef.current.style.transform = `scale(${1 - 0.05 * p})`;
         mediaRef.current.style.borderRadius = `${32 * p}px`;
-      }
-      if (copyRef.current) {
-        copyRef.current.style.transform = `translateY(${-70 * p}px)`;
-        copyRef.current.style.opacity = String(1 - Math.min(1, p * 1.3));
+        mediaRef.current.style.opacity = String(1 - 0.35 * p);
       }
     };
     const onScroll = () => {
@@ -57,7 +57,7 @@ export default function Home() {
     };
   }, []);
 
-  // ---- Testimonials carousel ----
+  // ---- Client voices carousel ----
   const [quote, setQuote] = useState(0);
   const t = TESTIMONIALS[quote];
   const step = (d) => setQuote((q) => (q + d + TESTIMONIALS.length) % TESTIMONIALS.length);
@@ -65,43 +65,114 @@ export default function Home() {
   return (
     <div className="flex flex-col">
       {/* ================= HERO ================= */}
-      <section className="relative h-[100svh] min-h-[640px] bg-ink text-white overflow-hidden">
-        <div ref={mediaRef} className="absolute inset-0 overflow-hidden will-change-transform origin-center" aria-hidden="true">
+      <section className="relative min-h-[100svh] bg-ink text-white overflow-hidden flex">
+        <div ref={mediaRef} className="absolute inset-0 overflow-hidden will-change-transform origin-top" aria-hidden="true">
           <LoopVideo src={heroVideo} poster={heroPoster} eager className="absolute inset-0 w-full h-full object-cover" />
-          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/30 to-ink/40" />
-          <div className="absolute inset-0 bg-gradient-to-r from-ink/70 via-ink/10 to-transparent" />
+          <div className="absolute inset-0 bg-gradient-to-t from-ink via-ink/40 to-ink/50" />
+          <div className="absolute inset-0 bg-gradient-to-r from-ink/80 via-ink/30 to-ink/10" />
         </div>
 
-        <div ref={copyRef} className="relative z-10 h-full max-w-[1320px] mx-auto px-5 md:px-8 flex flex-col justify-end pb-14 md:pb-20">
-          <h1 className="display text-[clamp(3.25rem,9vw,9rem)] max-w-5xl">
-            <span className="rise block">Protect what</span>
-            <span className="rise block" style={{ "--d": "0.1s" }}>matters most.</span>
-          </h1>
-          <div className="mt-8 md:mt-10 grid gap-8 lg:grid-cols-12 lg:items-end">
-            <p className="rise lg:col-span-6 text-lg md:text-xl text-white/80 leading-relaxed max-w-xl" style={{ "--d": "0.22s" }}>
+        <div className="relative z-10 w-full max-w-[1320px] mx-auto px-5 md:px-8 pt-32 pb-14 md:pb-20 grid gap-12 lg:grid-cols-12 lg:items-end">
+          <div className="lg:col-span-7">
+            <OpenBadge className="rise" />
+            <SplitHeading
+              as="h1"
+              onMount
+              delay={0.15}
+              lines={["Protect what", "matters most."]}
+              className="display text-[clamp(3.1rem,8.2vw,8.25rem)] mt-6"
+            />
+            <p className="rise mt-8 text-lg md:text-xl text-white/80 leading-relaxed max-w-xl" style={{ "--d": "0.45s" }}>
               Life, health, motor and business insurance from India's leading insurers. Compared for you, set up for you, and supported at every claim.
             </p>
-            <div className="rise lg:col-span-6 flex flex-wrap gap-3 lg:justify-end" style={{ "--d": "0.32s" }}>
-              <Link to="/contact" className="btn btn-gold">
-                Get a free quote <ArrowRight size={17} className="arrow" />
-              </Link>
+            <div className="rise mt-8 flex flex-wrap items-center gap-x-6 gap-y-3" style={{ "--d": "0.55s" }}>
               <a href={TEL} className="btn btn-line-light tabular">
                 <Phone size={16} /> {PHONE}
               </a>
+              <Link to="/services" className="link-arrow text-white/85 hover:text-white">
+                Explore our services <ArrowRight size={16} />
+              </Link>
             </div>
+          </div>
+
+          <div className="lg:col-span-5 lg:pl-4">
+            <QuoteStarter className="rise" />
+          </div>
+        </div>
+      </section>
+
+      {/* ================= INSURERS (first proof point) ================= */}
+      <section className="bg-ink text-white pb-16 md:pb-20 -mt-px">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 pt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/10">
+          <p className="pt-6 text-sm text-white/55">We compare and place plans with {STATS.insurers}+ insurers, including</p>
+        </div>
+        <Marquee
+          items={INSURERS}
+          className="mt-8"
+          itemClassName="text-[clamp(1.75rem,3.6vw,3rem)] font-semibold tracking-[-0.04em] text-white/35 hover:text-white transition-colors"
+        />
+      </section>
+
+      {/* ================= PRODUCT STORY ================= */}
+      <section className="bg-paper">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
+          <div className="grid gap-8 lg:grid-cols-12 lg:items-end">
+            <SplitHeading
+              lines={["Insurance, without", "the paperwork headache."]}
+              className="lg:col-span-8 display text-[clamp(2.4rem,5vw,4.75rem)]"
+            />
+            <Reveal className="lg:col-span-4 lg:pb-2">
+              <p className="text-lg text-slate2 leading-relaxed">
+                From the first comparison to the final claim settlement, one team handles the details for you.
+              </p>
+            </Reveal>
+          </div>
+
+          <div className="mt-14 md:mt-20 grid gap-5 lg:grid-cols-3">
+            <Reveal className="rounded-[28px] bg-white p-6 md:p-8 flex flex-col">
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">Compare, side by side.</h3>
+              <p className="mt-2 text-slate2 leading-relaxed">We lay out plans from different insurers in one clear view, so the differences are obvious.</p>
+              <div className="mt-8"><ComparisonMock /></div>
+            </Reveal>
+            <Reveal delay={0.08} className="rounded-[28px] bg-ink text-white p-6 md:p-8 flex flex-col">
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">Renew on WhatsApp.</h3>
+              <p className="mt-2 text-white/65 leading-relaxed">Send a photo of your current policy. We compare renewal options and reply in the same chat.</p>
+              <div className="mt-8"><ChatMock /></div>
+            </Reveal>
+            <Reveal delay={0.16} className="rounded-[28px] bg-white p-6 md:p-8 flex flex-col">
+              <h3 className="text-2xl font-semibold tracking-[-0.03em]">Claims, followed through.</h3>
+              <p className="mt-2 text-slate2 leading-relaxed">We prepare the paperwork, coordinate with the insurer and keep you updated until it's settled.</p>
+              <div className="mt-8"><ClaimMock /></div>
+            </Reveal>
+          </div>
+
+          <div className="mt-5 grid gap-5 sm:grid-cols-3">
+            {[
+              { icon: Wallet, title: "Our advice is free", text: "Comparisons, consultations and claim support carry no fees." },
+              { icon: SlidersHorizontal, title: "Cover, tailored", text: "Riders like critical illness, zero depreciation and personal accident." },
+              { icon: BadgeCheck, title: "Registered and verified", text: `GSTIN ${GSTIN} and MSME ${MSME}.` },
+            ].map((f, i) => {
+              const Icon = f.icon;
+              return (
+                <Reveal key={f.title} delay={i * 0.06} className="rounded-[24px] border border-ink/10 p-6 md:p-7">
+                  <Icon size={22} strokeWidth={1.5} className="text-gold-deep" />
+                  <h3 className="mt-6 text-lg font-semibold tracking-[-0.02em]">{f.title}</h3>
+                  <p className="mt-1.5 text-[15px] text-slate2 leading-relaxed break-words">{f.text}</p>
+                </Reveal>
+              );
+            })}
           </div>
         </div>
       </section>
 
       {/* ================= NUMBERS ================= */}
       <section className="bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
-          <Reveal>
-            <h2 className="display text-[clamp(2.25rem,5vw,4.5rem)] max-w-4xl">
-              Trusted by families and businesses across India.
-            </h2>
-          </Reveal>
-          <dl className="mt-16 md:mt-24 grid grid-cols-2 lg:grid-cols-4 gap-y-12 border-t border-ink/10">
+        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-32">
+          <SplitHeading
+            lines={["Trusted by families and", "businesses across India."]}
+            className="display text-[clamp(2.25rem,5vw,4.5rem)]"
+          />
+          <dl className="mt-16 md:mt-20 grid grid-cols-2 lg:grid-cols-4 gap-y-12 border-t border-ink/10">
             {[
               { value: STATS.clients, suffix: "+", label: "Clients protected" },
               { value: STATS.years, suffix: "+", label: "Years of experience" },
@@ -122,28 +193,16 @@ export default function Home() {
       {/* ================= SERVICES (pinned on desktop) ================= */}
       <ServicesScrolly />
 
-      {/* ================= INSURERS ================= */}
-      <section className="bg-white py-20 md:py-28 border-b border-line">
-        <Reveal className="max-w-[1320px] mx-auto px-5 md:px-8 flex flex-wrap items-end justify-between gap-4">
-          <p className="text-[15px] text-slate2">Plans from India's leading insurers, and {STATS.insurers}+ partners in total.</p>
-          <Link to="/about" className="link-arrow text-[15px] text-ink">
-            Why insurers work with us <ArrowRight size={15} />
-          </Link>
-        </Reveal>
-        <Marquee
-          items={INSURERS}
-          className="mt-10"
-          itemClassName="text-[clamp(2rem,4.5vw,3.75rem)] font-semibold tracking-[-0.04em] text-ink/25 hover:text-ink transition-colors"
-        />
-      </section>
+      {/* ================= FREE TOOL ================= */}
+      <CoverEstimator />
 
       {/* ================= HOW WE WORK ================= */}
       <section className="bg-paper">
         <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36 grid gap-14 lg:grid-cols-12">
           <div className="lg:col-span-5">
             <div className="lg:sticky lg:top-32">
+              <SplitHeading lines={["How we work."]} className="display text-[clamp(2.5rem,5vw,4.5rem)]" />
               <Reveal>
-                <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)]">How we work.</h2>
                 <p className="mt-6 text-lg text-slate2 max-w-md leading-relaxed">
                   Four steps, one point of contact, and no fees for our advice.
                 </p>
@@ -164,66 +223,8 @@ export default function Home() {
         </div>
       </section>
 
-      {/* ================= WHY US (bento) ================= */}
-      <section className="bg-white">
-        <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
-          <Reveal>
-            <h2 className="display text-[clamp(2.5rem,5vw,4.5rem)] max-w-3xl">Why clients stay with us.</h2>
-          </Reveal>
-
-          <div className="mt-14 md:mt-20 grid gap-4 lg:grid-cols-6 lg:auto-rows-[minmax(260px,auto)]">
-            {/* Feature: advice is free */}
-            <Reveal className="media-zoom relative overflow-hidden rounded-[24px] bg-ink text-white min-h-[420px] lg:col-span-3 lg:row-span-2">
-              <img src={stillFamily} alt="" loading="lazy" className="absolute inset-0 w-full h-full object-cover" style={{ objectPosition: "center 30%" }} />
-              <div className="absolute inset-0 bg-gradient-to-t from-ink/80 via-ink/10 to-transparent" />
-              <div className="glass-dark absolute left-4 right-4 bottom-4 md:left-6 md:right-6 md:bottom-6 rounded-2xl p-6 md:p-8">
-                <h3 className="text-3xl md:text-4xl font-semibold tracking-[-0.04em]">Our advice is free.</h3>
-                <p className="mt-3 text-white/80 leading-relaxed max-w-md">
-                  Comparisons, consultations and claim support cost you nothing.
-                </p>
-              </div>
-            </Reveal>
-
-            <Reveal delay={0.05} className="rounded-[24px] bg-paper p-8 md:p-10 lg:col-span-3 flex flex-col">
-              <FileCheck2 size={26} strokeWidth={1.5} className="text-gold-deep" />
-              <h3 className="mt-auto pt-10 text-2xl md:text-3xl font-semibold tracking-[-0.03em]">Claims, handled end to end.</h3>
-              <p className="mt-3 text-slate2 leading-relaxed max-w-md">We prepare the paperwork, coordinate with the insurer directly and keep you updated until settlement.</p>
-            </Reveal>
-
-            <Reveal delay={0.1} className="rounded-[24px] bg-ink text-white p-8 md:p-10 lg:col-span-3 flex flex-col">
-              <ShieldCheck size={26} strokeWidth={1.5} className="text-gold-light" />
-              <p className="mt-auto pt-10 display text-6xl md:text-7xl text-gold-light">
-                <CountUp value={STATS.hospitals} suffix="+" />
-              </p>
-              <p className="mt-3 text-white/75 leading-relaxed">network hospitals offering cashless treatment with our partner health plans.</p>
-            </Reveal>
-
-            <Reveal className="rounded-[24px] bg-paper p-8 lg:col-span-2 flex flex-col">
-              <MessageCircle size={24} strokeWidth={1.5} className="text-gold-deep" />
-              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Renew on WhatsApp.</h3>
-              <p className="mt-2 text-slate2 leading-relaxed">Send a photo of your current policy. We'll compare renewal options across insurers.</p>
-            </Reveal>
-
-            <Reveal delay={0.05} className="rounded-[24px] bg-paper p-8 lg:col-span-2 flex flex-col">
-              <SlidersHorizontal size={24} strokeWidth={1.5} className="text-gold-deep" />
-              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Cover, tailored.</h3>
-              <p className="mt-2 text-slate2 leading-relaxed">Add riders like critical illness, zero depreciation, personal accident or hospital daily cash.</p>
-            </Reveal>
-
-            <Reveal delay={0.1} className="rounded-[24px] border border-line p-8 lg:col-span-2 flex flex-col">
-              <BadgeCheck size={24} strokeWidth={1.5} className="text-gold-deep" />
-              <h3 className="mt-auto pt-10 text-xl md:text-2xl font-semibold tracking-[-0.03em]">Registered and verified.</h3>
-              <dl className="mt-3 space-y-1 text-[15px] text-slate2">
-                <div className="flex gap-2"><dt>GSTIN</dt><dd className="text-ink tabular">{GSTIN}</dd></div>
-                <div className="flex gap-2"><dt>MSME</dt><dd className="text-ink tabular break-all">{MSME}</dd></div>
-              </dl>
-            </Reveal>
-          </div>
-        </div>
-      </section>
-
       {/* ================= CLIENT VOICES ================= */}
-      <section className="bg-paper">
+      <section className="bg-white">
         <div className="max-w-[1320px] mx-auto px-5 md:px-8 py-24 md:py-36">
           <div className="flex flex-wrap items-center justify-between gap-6">
             <p className="flex items-center gap-3 text-[15px] text-slate2">
@@ -272,11 +273,7 @@ export default function Home() {
         </div>
       </section>
 
-      <CtaBand
-        title="Let's find the right cover for you."
-        text={`Talk to an advisor today, free of charge. ${HOURS}.`}
-      />
-
+      <CtaBand title="Let's find the right cover for you." text={`Talk to an advisor today, free of charge. ${HOURS}.`} />
     </div>
   );
 }

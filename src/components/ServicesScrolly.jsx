@@ -4,7 +4,7 @@ import { ArrowRight } from "lucide-react";
 import LoopVideo from "./LoopVideo";
 import Reveal from "./Reveal";
 import { SERVICES } from "../data/site";
-import { prefersReducedMotion } from "../hooks/useInView";
+import { scrollToTarget } from "../lib/smoothScroll";
 
 // Desktop: the section pins while you scroll and the four services take turns,
 // each with its own footage. Phones/tablets: a simple stack of cards.
@@ -51,7 +51,7 @@ export default function ServicesScrolly() {
     if (!el) return;
     const top = el.getBoundingClientRect().top + window.scrollY;
     const total = el.offsetHeight - window.innerHeight;
-    window.scrollTo({ top: top + (total * (i + 0.15)) / n, behavior: prefersReducedMotion() ? "auto" : "smooth" });
+    scrollToTarget(top + (total * (i + 0.15)) / n);
   };
 
   const current = SERVICES[active];

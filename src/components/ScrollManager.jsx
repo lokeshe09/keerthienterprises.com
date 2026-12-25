@@ -1,5 +1,6 @@
 import { useEffect } from "react";
 import { useLocation } from "react-router-dom";
+import { scrollToTarget } from "../lib/smoothScroll";
 
 // On every page change: jump straight to the top (no visible scrolling),
 // or glide to the #section in the URL (e.g. /services#motor-insurance)
@@ -10,12 +11,14 @@ export default function ScrollManager() {
   useEffect(() => {
     if (hash) {
       const id = decodeURIComponent(hash.slice(1));
+      // Wait a frame so the new page (and its fade-in) is in the DOM.
       const frame = requestAnimationFrame(() => {
-        document.getElementById(id)?.scrollIntoView({ behavior: "smooth" });
+        const el = document.getElementById(id);
+        if (el) scrollToTarget(el);
       });
       return () => cancelAnimationFrame(frame);
     }
-    window.scrollTo({ top: 0, left: 0, behavior: "instant" });
+    scrollToTarget(0, { immediate: true });
   }, [pathname, hash]);
 
   return null;

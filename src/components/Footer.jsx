@@ -1,6 +1,7 @@
 import { Link } from "react-router-dom";
 import { ArrowUpRight } from "lucide-react";
 import logo from "../assets/logo-mark.webp";
+import OpenBadge from "./OpenBadge";
 import { PHONE, TEL, EMAIL, HOURS, GSTIN, MSME, OFFICES, SERVICES, TAGLINE } from "../data/site";
 
 const company = [
@@ -68,6 +69,7 @@ export default function Footer() {
               <li><a href={TEL} className="hover:text-white transition-colors tabular">{PHONE}</a></li>
               <li><a href={`mailto:${EMAIL}`} className="hover:text-white transition-colors break-all">{EMAIL}</a></li>
               <li className="text-white/60">{HOURS}</li>
+              <li><OpenBadge /></li>
               <li className="pt-2 text-white/60 leading-relaxed">{OFFICES[0].address}</li>
             </ul>
           </div>
